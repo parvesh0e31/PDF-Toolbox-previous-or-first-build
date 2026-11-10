@@ -1,7 +1,6 @@
-python -m pip install -r requirements.txt
-
 
 PySide6>=6.8,<7
 pypdf>=5.0,<7
 Pillow>=11.0,<13
 pypdfium2>=4.30
+cryptography>=43.0
