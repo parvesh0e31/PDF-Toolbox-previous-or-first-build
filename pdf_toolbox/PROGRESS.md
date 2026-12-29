@@ -18,6 +18,10 @@ Last updated: 2026-12-29
 - Implemented PNG/JPEG export for PDF pages at 72, 150, and 300 DPI, with
   per-page progress, cancellation, bounded render dimensions, output
   validation, and image encoding off the UI isolate.
+- Implemented images-to-PDF: multiple-image selection and drag reordering,
+  A4/Letter/image-fit page sizes, adjustable margins, EXIF orientation,
+  flattening transparency onto white, image resizing/encoding off the UI
+  isolate, output validation, and cancellation.
 - Installed Flutter source tag 3.50.1 and verified Dart 3.14.0.
 - Generated Android, Windows, macOS, and Linux project scaffolding.
 - Resolved app dependencies, including `pdfrx` 3.9.1 and `material_ui` 1.14.0.
@@ -30,7 +34,7 @@ Last updated: 2026-12-29
 - `dart format lib test`: passed.
 - `flutter analyze`: passed with no issues.
 - `flutter test`: passed; merge, split, page organization, range parsing, and
-  PDF-to-image export tests use generated PDFs and temporary files.
+  image conversion tests use generated PDFs and temporary files.
 - `flutter pub get`: passed.
 - Attempted `flutter build macos`; Flutter could prepare its framework, but
   the app build stopped because full Xcode is not installed.
@@ -51,8 +55,7 @@ Last updated: 2026-12-29
 ## Next
 
 1. Verify and repair all four platform builds based on the active Actions run.
-2. Implement images-to-PDF conversion with EXIF orientation, white behind
-   transparency, page-size/margin options, and generated-file tests.
+2. Implement viewer text search, outline navigation, and persistent recents.
 3. Implement other documented, reliable PDF operations, one at a time.
 4. Add user-selected output saving/sharing, polish the app screens, and package
    the requested installers.

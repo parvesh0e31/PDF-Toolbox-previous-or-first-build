@@ -91,5 +91,25 @@
         "type": "int"
       }
     }
-  }
+  },
+  "imagesToPdf": "Images to PDF",
+  "addImages": "Add images",
+  "pageSize": "PDF page size",
+  "a4AutomaticOrientation": "A4, match image orientation",
+  "letterAutomaticOrientation": "Letter, match image orientation",
+  "fitImagePageSize": "Fit page to image",
+  "marginMillimeters": "Page margins: {margin} mm",
+  "@marginMillimeters": {
+    "placeholders": {
+      "margin": {
+        "type": "int"
+      }
+    }
+  },
+  "imagesToPdfHelp": "Images are ordered as shown. Transparency is placed on white and photo rotation is corrected.",
+  "noImagesSelected": "No images selected yet.",
+  "selectImagesFirst": "Choose one or more images first.",
+  "imagesToPdfError": "Could not create a PDF from these images:",
+  "createPdf": "Create PDF",
+  "creatingPdf": "Creating PDF..."
 }

@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../convert/images_to_pdf_page.dart';
 import '../convert/pdf_to_images_page.dart';
 import '../merge/merge_page.dart';
 import '../pages/page_organizer_page.dart';
@@ -154,8 +155,16 @@ class _HomePageState extends State<HomePage> {
         query.isEmpty ||
         strings.pdfToImages.toLowerCase().contains(query) ||
         strings.convert.toLowerCase().contains(query);
+    final showImagesToPdf =
+        query.isEmpty ||
+        strings.imagesToPdf.toLowerCase().contains(query) ||
+        strings.convert.toLowerCase().contains(query);
     final hasMatchingTool =
-        showMerge || showSplit || showPageOrganizer || showPdfToImages;
+        showMerge ||
+        showSplit ||
+        showPageOrganizer ||
+        showPdfToImages ||
+        showImagesToPdf;
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1050),
@@ -242,29 +251,47 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ),
-            if (showPdfToImages) ...[
+            if (showPdfToImages || showImagesToPdf) ...[
               const SizedBox(height: 24),
               Text(
                 strings.convert,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 12),
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  minVerticalPadding: 20,
-                  leading: const CircleAvatar(
-                    child: Icon(Icons.image_outlined),
-                  ),
-                  title: Text(strings.pdfToImages),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const PdfToImagesPage(),
+              if (showPdfToImages)
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    minVerticalPadding: 20,
+                    leading: const CircleAvatar(
+                      child: Icon(Icons.image_outlined),
+                    ),
+                    title: Text(strings.pdfToImages),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const PdfToImagesPage(),
+                      ),
                     ),
                   ),
                 ),
-              ),
+              if (showImagesToPdf)
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    minVerticalPadding: 20,
+                    leading: const CircleAvatar(
+                      child: Icon(Icons.picture_as_pdf_outlined),
+                    ),
+                    title: Text(strings.imagesToPdf),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const ImagesToPdfPage(),
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ],
         ),

@@ -459,6 +459,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{completed} of {total} pages exported'**
   String exportProgress(int completed, int total);
+
+  /// No description provided for @imagesToPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Images to PDF'**
+  String get imagesToPdf;
+
+  /// No description provided for @addImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Add images'**
+  String get addImages;
+
+  /// No description provided for @pageSize.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF page size'**
+  String get pageSize;
+
+  /// No description provided for @a4AutomaticOrientation.
+  ///
+  /// In en, this message translates to:
+  /// **'A4, match image orientation'**
+  String get a4AutomaticOrientation;
+
+  /// No description provided for @letterAutomaticOrientation.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter, match image orientation'**
+  String get letterAutomaticOrientation;
+
+  /// No description provided for @fitImagePageSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit page to image'**
+  String get fitImagePageSize;
+
+  /// No description provided for @marginMillimeters.
+  ///
+  /// In en, this message translates to:
+  /// **'Page margins: {margin} mm'**
+  String marginMillimeters(int margin);
+
+  /// No description provided for @imagesToPdfHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Images are ordered as shown. Transparency is placed on white and photo rotation is corrected.'**
+  String get imagesToPdfHelp;
+
+  /// No description provided for @noImagesSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No images selected yet.'**
+  String get noImagesSelected;
+
+  /// No description provided for @selectImagesFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one or more images first.'**
+  String get selectImagesFirst;
+
+  /// No description provided for @imagesToPdfError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create a PDF from these images:'**
+  String get imagesToPdfError;
+
+  /// No description provided for @createPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Create PDF'**
+  String get createPdf;
+
+  /// No description provided for @creatingPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating PDF...'**
+  String get creatingPdf;
 }
 
 class _AppLocalizationsDelegate

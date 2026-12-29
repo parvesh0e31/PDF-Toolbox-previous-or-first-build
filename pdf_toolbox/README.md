@@ -12,6 +12,9 @@ accounts, uploads, ads, or tracking.
 - Organize pages from thumbnails: reorder, rotate, delete, or extract selected
   pages into a separate PDF.
 - Export every PDF page as PNG or JPEG at 72, 150, or 300 DPI.
+- Convert an ordered list of images into a multi-page PDF, with A4, Letter, or
+  image-sized pages and adjustable margins. Photo orientation is corrected and
+  transparent pixels are placed on white.
 - The merge operation writes a new PDF, checks its page count, and does not
   intentionally replace an existing file or change its inputs.
 - Page edits and extracted pages are saved as new, validated PDF files.

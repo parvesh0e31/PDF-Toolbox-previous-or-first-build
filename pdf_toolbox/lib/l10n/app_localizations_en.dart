@@ -204,4 +204,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String exportProgress(int completed, int total) {
     return '$completed of $total pages exported';
   }
+
+  @override
+  String get imagesToPdf => 'Images to PDF';
+
+  @override
+  String get addImages => 'Add images';
+
+  @override
+  String get pageSize => 'PDF page size';
+
+  @override
+  String get a4AutomaticOrientation => 'A4, match image orientation';
+
+  @override
+  String get letterAutomaticOrientation => 'Letter, match image orientation';
+
+  @override
+  String get fitImagePageSize => 'Fit page to image';
+
+  @override
+  String marginMillimeters(int margin) {
+    return 'Page margins: $margin mm';
+  }
+
+  @override
+  String get imagesToPdfHelp =>
+      'Images are ordered as shown. Transparency is placed on white and photo rotation is corrected.';
+
+  @override
+  String get noImagesSelected => 'No images selected yet.';
+
+  @override
+  String get selectImagesFirst => 'Choose one or more images first.';
+
+  @override
+  String get imagesToPdfError => 'Could not create a PDF from these images:';
+
+  @override
+  String get createPdf => 'Create PDF';
+
+  @override
+  String get creatingPdf => 'Creating PDF...';
 }
