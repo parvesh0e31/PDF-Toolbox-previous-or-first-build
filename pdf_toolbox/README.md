@@ -14,13 +14,17 @@ accounts, uploads, ads, or tracking.
 - Extract selectable text to a page-labeled text file, or extract embedded
   image objects to PNG files. Text extraction does not perform OCR.
 - Add PDFs to a merge list, drag them into order, remove items, and merge.
-- Split a PDF into single pages, specified page ranges, or groups of N pages.
+- Split a PDF into single pages, visually selected thumbnail pages, specified
+  page ranges, or groups of N pages.
 - Organize pages from thumbnails: reorder, rotate, delete, or extract selected
   pages into a separate PDF.
 - Export every PDF page as PNG or JPEG at 72, 150, or 300 DPI.
 - Convert an ordered list of images into a multi-page PDF, with A4, Letter, or
   image-sized pages and adjustable margins. Photo orientation is corrected and
   transparent pixels are placed on white.
+- Remove PDF password protection when a valid user or owner password is
+  supplied. The password is requested only when needed and is not saved; the
+  result is a separate, validated copy.
 - The merge operation writes a new PDF, checks its page count, and does not
   intentionally replace an existing file or change its inputs.
 - Page edits and extracted pages are saved as new, validated PDF files.
@@ -29,14 +33,19 @@ accounts, uploads, ads, or tracking.
 - Merged output is saved in the platform's application documents folder. The
   app shows its location and offers an Open action.
 
-This is an early foundation, not a finished PDF editor. Other operations are
-not yet implemented. See [LIBRARIES.md](LIBRARIES.md) for what can and cannot
-be added safely, and [PROGRESS.md](PROGRESS.md) for test and build status.
+This is a tested feature build, not a finished PDF editor. It does not add
+passwords, OCR scans, compress PDFs, edit existing text, apply true redactions,
+fill forms, create signatures, or add annotations/watermarks. Those operations
+are intentionally absent rather than represented by unsafe substitutes.
+Generated files currently go to the app documents folder; user-selected
+save/share dialogs are not implemented. See [LIBRARIES.md](LIBRARIES.md) for
+what can and cannot be added safely, and [PROGRESS.md](PROGRESS.md) for test
+and build status.
 
 ## Run and check the project
 
-Install Flutter 3.50.1 or newer with Dart 3.14 or newer, then open a terminal
-in this folder and run:
+Install Flutter 3.50.1 with Dart 3.14, then open a terminal in this folder and
+run:
 
 ```sh
 flutter pub get
@@ -61,10 +70,20 @@ SDK, and Windows/Linux builds need their native desktop toolchains.
 
 ## Build outputs
 
-The GitHub Actions workflow builds Android APK/AAB files and bundles the
-Windows, macOS, and Linux app files when it runs. It is not yet a signed
-release or an installer workflow: Windows installer, macOS DMG, and Linux
-AppImage/DEB packaging are still to do. Signing keys are not included.
+After the branch is pushed, open the repository's
+[Actions page](https://github.com/parvesh0e31/PDF-Toolbox-previous-or-first-build/actions)
+and choose a successful **PDF Toolbox platform builds** run to download its
+artifacts. Android produces an APK for direct testing and an AAB for a Play
+Store upload workflow (the AAB is not installed directly). Windows, macOS, and
+Linux artifacts are bundles, not native installers. The workflow does not
+produce a Windows installer, macOS DMG, Linux AppImage, or Debian package.
+Builds are not signed releases, and signing keys are not included.
+
+- **Windows:** extract the ZIP and run `pdf_toolbox.exe`.
+- **macOS:** extract the ZIP and open the `.app`; unsigned builds may be
+  blocked by macOS security settings.
+- **Linux:** extract the archive and run `pdf_toolbox` from its bundle folder;
+  required system libraries must be installed.
 
 Local build commands, once the matching platform tools are installed:
 

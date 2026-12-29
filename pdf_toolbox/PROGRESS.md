@@ -31,16 +31,17 @@ Last updated: 2026-12-29
   visually in addition to page ranges and fixed-size groups.
 - Added PDF password removal: the correct password is requested only when
   needed, a new unprotected copy is streamed to a temporary file, and the
-  original is left unchanged. Generated unencrypted-file tests cover output
-  validation, source preservation, damaged input, and no-overwrite handling.
-  A generated AES-256 fixture also verifies correct user and owner passwords
-  and wrong-password cleanup.
+  original is left unchanged. Tests cover output validation, source
+  preservation, damaged input, no-overwrite handling, and a generated AES-256
+  fixture with correct user/owner and wrong passwords.
 - Installed Flutter source tag 3.50.1 and verified Dart 3.14.0.
 - Generated Android, Windows, macOS, and Linux project scaffolding.
 - Resolved app dependencies, including `pdfrx` 3.9.1 and `material_ui` 1.14.0.
 - Added GitHub Actions jobs for analysis/tests and per-platform builds. The
-  first run's analysis and tests passed; the four platform jobs have not yet
-  all completed. Its artifacts are app bundles, not final installers.
+  latest checked run for the previously pushed commit passed analysis/tests,
+  Android, Windows, and Linux; its macOS job was cancelled. Those results do
+  not cover the newer local commits. Its artifacts are app bundles, not final
+  installers.
 
 ## Tested
 
@@ -57,11 +58,10 @@ Last updated: 2026-12-29
 ## Not tested
 
 - App launch and interactive UI on a real device.
-- Android, Windows, macOS, and Linux application builds. The macOS attempt
-  stopped before producing an app; Android SDK and full Xcode are unavailable
-  on this host, while Windows/Linux need their matching operating systems.
-- The GitHub Actions workflow's Android, Windows, macOS, and Linux builds are
-  pending or in progress; the run must finish to verify them.
+- Current-revision Android, Windows, macOS, and Linux application builds. An
+  older pushed revision passed Android, Windows, and Linux CI builds, but its
+  macOS job was cancelled. This host lacks the Android SDK and full Xcode;
+  Windows/Linux need their matching operating systems.
 - Large files, cross-platform PDF fidelity, accessibility,
   search and bookmark behavior against real user documents, and UI interaction
   on real devices.
@@ -70,9 +70,10 @@ Last updated: 2026-12-29
 
 ## Next
 
-1. Verify and repair all four platform builds based on the active Actions run.
-2. Add user-selected output saving/sharing, polish the app screens, and package
-   the requested installers.
+1. Push the newer local commits, then inspect Actions for the current-revision
+   builds and resolve any failures.
+2. Add user-selected output saving/sharing and package the requested
+   installers.
 3. Implement any remaining feasible operations without adding fake controls.
-5. Prepare signing instructions and complete dependency notices before
+4. Prepare signing instructions and complete dependency notices before
    claiming release readiness.
