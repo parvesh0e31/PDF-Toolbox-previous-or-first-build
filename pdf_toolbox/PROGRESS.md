@@ -22,6 +22,9 @@ Last updated: 2026-12-29
   A4/Letter/image-fit page sizes, adjustable margins, EXIF orientation,
   flattening transparency onto white, image resizing/encoding off the UI
   isolate, output validation, and cancellation.
+- Added viewer zoom controls, selectable-text search with highlights and
+  match navigation, existing PDF bookmark navigation, and persistent recent
+  PDF paths capped at 20 entries.
 - Installed Flutter source tag 3.50.1 and verified Dart 3.14.0.
 - Generated Android, Windows, macOS, and Linux project scaffolding.
 - Resolved app dependencies, including `pdfrx` 3.9.1 and `material_ui` 1.14.0.
@@ -34,7 +37,7 @@ Last updated: 2026-12-29
 - `dart format lib test`: passed.
 - `flutter analyze`: passed with no issues.
 - `flutter test`: passed; merge, split, page organization, range parsing, and
-  image conversion tests use generated PDFs and temporary files.
+  image conversion and recent-file store tests use generated files.
 - `flutter pub get`: passed.
 - Attempted `flutter build macos`; Flutter could prepare its framework, but
   the app build stopped because full Xcode is not installed.
@@ -48,16 +51,18 @@ Last updated: 2026-12-29
 - The GitHub Actions workflow's Android, Windows, macOS, and Linux builds are
   pending or in progress; the run must finish to verify them.
 - Large/damaged/encrypted files, cross-platform PDF fidelity, accessibility,
-  and untested formats/documents.
+  search and bookmark behavior against real user documents, and UI interaction
+  on real devices.
 - Requested installer formats, signing, complete license notices, and
   distribution readiness.
 
 ## Next
 
 1. Verify and repair all four platform builds based on the active Actions run.
-2. Implement viewer text search, outline navigation, and persistent recents.
-3. Implement other documented, reliable PDF operations, one at a time.
-4. Add user-selected output saving/sharing, polish the app screens, and package
+2. Implement documented PDF text/image extraction and password removal where
+   the API can be tested reliably.
+3. Add user-selected output saving/sharing, polish the app screens, and package
    the requested installers.
+4. Implement any remaining feasible operations without adding fake controls.
 5. Prepare signing instructions and complete dependency notices before
    claiming release readiness.

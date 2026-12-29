@@ -111,5 +111,14 @@
   "selectImagesFirst": "Choose one or more images first.",
   "imagesToPdfError": "Could not create a PDF from these images:",
   "createPdf": "Create PDF",
-  "creatingPdf": "Creating PDF..."
+  "creatingPdf": "Creating PDF...",
+  "recentFilesError": "Could not update the recent-file list:",
+  "bookmarks": "Bookmarks",
+  "bookmarkLoadError": "Could not load bookmarks:",
+  "noBookmarks": "This PDF has no bookmarks.",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "searchInPdf": "Search in PDF",
+  "previousMatch": "Previous match",
+  "nextMatch": "Next match"
 }

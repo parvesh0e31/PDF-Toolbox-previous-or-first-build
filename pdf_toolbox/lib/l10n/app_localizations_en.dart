@@ -246,4 +246,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creatingPdf => 'Creating PDF...';
+
+  @override
+  String get recentFilesError => 'Could not update the recent-file list:';
+
+  @override
+  String get bookmarks => 'Bookmarks';
+
+  @override
+  String get bookmarkLoadError => 'Could not load bookmarks:';
+
+  @override
+  String get noBookmarks => 'This PDF has no bookmarks.';
+
+  @override
+  String get zoomIn => 'Zoom in';
+
+  @override
+  String get zoomOut => 'Zoom out';
+
+  @override
+  String get searchInPdf => 'Search in PDF';
+
+  @override
+  String get previousMatch => 'Previous match';
+
+  @override
+  String get nextMatch => 'Next match';
 }

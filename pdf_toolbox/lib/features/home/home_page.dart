@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/recent_files_store.dart';
 import '../../l10n/app_localizations.dart';
 import '../convert/images_to_pdf_page.dart';
 import '../convert/pdf_to_images_page.dart';
@@ -21,7 +22,14 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _searchController = TextEditingController();
   final _recentFiles = <File>[];
+  final _recentFilesStore = RecentFilesStore();
   int _destination = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadRecentFiles();
+  }
 
   @override
   void dispose() {
@@ -62,16 +70,47 @@ class _HomePageState extends State<HomePage> {
       return;
     }
     if (!mounted) return;
-    setState(() {
-      _recentFiles.removeWhere((item) => item.path == selectedFile.path);
-      _recentFiles.insert(0, selectedFile);
-      _destination = 0;
-    });
+    try {
+      final recentFiles = await _recentFilesStore.add(selectedFile);
+      if (!mounted) return;
+      setState(() {
+        _recentFiles
+          ..clear()
+          ..addAll(recentFiles);
+        _destination = 0;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      _showMessage('${strings.recentFilesError} $error');
+      setState(() {
+        _recentFiles.removeWhere((item) => item.path == selectedFile.path);
+        _recentFiles.insert(0, selectedFile);
+        _destination = 0;
+      });
+    }
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => PdfViewerPage(file: selectedFile),
       ),
     );
+  }
+
+  Future<void> _loadRecentFiles() async {
+    try {
+      final files = await _recentFilesStore.read();
+      if (!mounted) return;
+      setState(() {
+        _recentFiles
+          ..clear()
+          ..addAll(files);
+      });
+    } catch (error) {
+      if (mounted) {
+        _showMessage(
+          '${AppLocalizations.of(context)!.recentFilesError} $error',
+        );
+      }
+    }
   }
 
   void _showMessage(String message) {

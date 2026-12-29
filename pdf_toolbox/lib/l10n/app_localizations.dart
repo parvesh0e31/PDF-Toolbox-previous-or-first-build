@@ -537,6 +537,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Creating PDF...'**
   String get creatingPdf;
+
+  /// No description provided for @recentFilesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the recent-file list:'**
+  String get recentFilesError;
+
+  /// No description provided for @bookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get bookmarks;
+
+  /// No description provided for @bookmarkLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load bookmarks:'**
+  String get bookmarkLoadError;
+
+  /// No description provided for @noBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF has no bookmarks.'**
+  String get noBookmarks;
+
+  /// No description provided for @zoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get zoomIn;
+
+  /// No description provided for @zoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get zoomOut;
+
+  /// No description provided for @searchInPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in PDF'**
+  String get searchInPdf;
+
+  /// No description provided for @previousMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous match'**
+  String get previousMatch;
+
+  /// No description provided for @nextMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Next match'**
+  String get nextMatch;
 }
 
 class _AppLocalizationsDelegate

@@ -7,8 +7,8 @@ mean this app has implemented or tested it yet.
 
 | Feature | Candidate library | License | A/W/M/L | Limits and decision |
 |---|---|---|---|---|
-| View, zoom, render page thumbnails | `pdfrx` 3.9.1 + PDFium | MIT package; PDFium is BSD-style with bundled third-party notices to preserve | Yes / Yes / Yes / Yes | Requires Flutter 3.50/Dart 3.14 and native toolchains; Windows requires Developer Mode. Use as the viewer and render engine. |
-| Search PDF text, read bookmarks | `pdfrx` | MIT + PDFium notices | Yes / Yes / Yes / Yes | Search and outlines are documented. Scanned pages need OCR; bookmark editing is not established by the viewing API. |
+| View, zoom, render page thumbnails | `pdfrx` 3.9.1 + PDFium | MIT package; PDFium is BSD-style with bundled third-party notices to preserve | Yes / Yes / Yes / Yes | Implemented; requires Flutter 3.50/Dart 3.14 and native toolchains. |
+| Search PDF text, read bookmarks | `pdfrx` 3.9.1 | MIT + PDFium notices | Yes / Yes / Yes / Yes | Implemented for selectable text and existing document outlines. Scanned pages need OCR; bookmark editing is not included. |
 | Merge, split, extract, reorder, rotate pages | `pdfrx` document/page manipulation API | MIT + PDFium notices | Yes / Yes / Yes / Yes | Current docs cover combining, selecting/reordering pages, duplicate pages, and rotated page proxies. Test forms, links, outlines, annotations, and metadata preservation before relying on them. |
 | Compress PDFs including images | No verified safe direct dependency yet | — | — | Rasterizing whole pages can shrink files but destroys searchable/vector text and can reduce quality; do not present that as ordinary compression. Omit until image-object optimization is proven. |
 | PDF to PNG/JPEG at chosen DPI | `pdfrx`/PDFium rendering + Dart `image` 4.15.1 where encoding is needed | MIT for `image`; PDFium notices | Yes / Yes / Yes / Yes | Page rendering is supported; output DPI and memory use need per-page streaming and tests for large documents. |
