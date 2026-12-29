@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../merge/merge_page.dart';
+import '../pages/page_organizer_page.dart';
 import '../split/split_page.dart';
 import '../viewer/pdf_viewer_page.dart';
 
@@ -144,6 +145,11 @@ class _HomePageState extends State<HomePage> {
         query.isEmpty ||
         strings.splitPdfs.toLowerCase().contains(query) ||
         strings.organize.toLowerCase().contains(query);
+    final showPageOrganizer =
+        query.isEmpty ||
+        strings.managePages.toLowerCase().contains(query) ||
+        strings.organize.toLowerCase().contains(query);
+    final hasMatchingTool = showMerge || showSplit || showPageOrganizer;
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1050),
@@ -193,7 +199,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               )
-            else if (!showSplit)
+            else if (!hasMatchingTool)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 20),
                 child: Text(strings.emptySearch),
@@ -210,6 +216,23 @@ class _HomePageState extends State<HomePage> {
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(builder: (_) => const SplitPage()),
+                  ),
+                ),
+              ),
+            if (showPageOrganizer)
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  minVerticalPadding: 20,
+                  leading: const CircleAvatar(
+                    child: Icon(Icons.view_agenda_outlined),
+                  ),
+                  title: Text(strings.managePages),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const PageOrganizerPage(),
+                    ),
                   ),
                 ),
               ),

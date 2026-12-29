@@ -13,23 +13,21 @@ Last updated: 2026-12-29
 - Confirmed `pdfrx` has a `removeSecurity: true` save option after a document
   has been opened; AES-256 password creation is still unverified.
 - Implemented the Material 3 app shell, local PDF opening/viewing, reorderable
-  merge screen, temporary-file output transaction, merge service, and
-  generated-PDF tests.
+  merge screen, page splitting, thumbnail-based page organization, and safe
+  temporary-file output for PDF operations.
 - Installed Flutter source tag 3.50.1 and verified Dart 3.14.0.
 - Generated Android, Windows, macOS, and Linux project scaffolding.
 - Resolved app dependencies, including `pdfrx` 3.9.1 and `material_ui` 1.14.0.
-- Started the split implementation: every page, page ranges, and every N pages,
-  with page-count validation and cancellation support.
 - Added GitHub Actions jobs for analysis/tests and per-platform builds. The
-  workflow has not run yet; its artifacts are app bundles, not final
-  installers.
+  first run's analysis and tests passed; the four platform jobs have not yet
+  all completed. Its artifacts are app bundles, not final installers.
 
 ## Tested
 
 - `dart format lib test`: passed.
 - `flutter analyze`: passed with no issues.
-- `flutter test`: passed; merge, split, range parsing, and output transaction
-  tests use generated PDFs and temporary files.
+- `flutter test`: passed; merge, split, page organization, range parsing, and
+  output transaction tests use generated PDFs and temporary files.
 - `flutter pub get`: passed.
 - Attempted `flutter build macos`; Flutter could prepare its framework, but
   the app build stopped because full Xcode is not installed.
@@ -40,7 +38,8 @@ Last updated: 2026-12-29
 - Android, Windows, macOS, and Linux application builds. The macOS attempt
   stopped before producing an app; Android SDK and full Xcode are unavailable
   on this host, while Windows/Linux need their matching operating systems.
-- GitHub Actions build jobs; they need a GitHub run to verify.
+- The GitHub Actions workflow's Android, Windows, macOS, and Linux builds are
+  pending or in progress; the run must finish to verify them.
 - Large/damaged/encrypted files, cross-platform PDF fidelity, accessibility,
   and operations other than basic viewing and merging.
 - Requested installer formats, signing, complete license notices, and
@@ -48,11 +47,11 @@ Last updated: 2026-12-29
 
 ## Next
 
-1. Use a macOS runner with full Xcode and Android SDK, plus Windows/Linux
-   runners, to verify the open-and-merge foundation on all targets.
-2. Complete user-directed output saving/sharing and improve the initial
-   screens before declaring the foundation ready.
-3. Add supported PDF features one at a time, with generated-file tests and a
-   progress entry after each feature.
-4. Package installers and prepare signing instructions and license notices
-   before claiming release readiness.
+1. Verify and repair all four platform builds based on the active Actions run.
+2. Implement PDF-to-image export and image-to-PDF conversion with generated
+   fixture tests and resource-safe processing.
+3. Implement other documented, reliable PDF operations, one at a time.
+4. Add user-selected output saving/sharing, polish the app screens, and package
+   the requested installers.
+5. Prepare signing instructions and complete dependency notices before
+   claiming release readiness.

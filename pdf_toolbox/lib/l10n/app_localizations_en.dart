@@ -131,4 +131,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splitError => 'Could not split this PDF:';
+
+  @override
+  String get managePages => 'Organize pages';
+
+  @override
+  String get rotateSelected => 'Rotate selected';
+
+  @override
+  String get deleteSelected => 'Delete selected';
+
+  @override
+  String get extractSelected => 'Extract selected';
+
+  @override
+  String selectedPageCount(int count) {
+    return 'Selected: $count';
+  }
+
+  @override
+  String get dragPagesToReorder => 'Tap pages to select them. Drag to reorder.';
+
+  @override
+  String get rotationApplied => 'Will be rotated in the saved copy';
+
+  @override
+  String pageNumber(int number) {
+    return 'Page $number';
+  }
+
+  @override
+  String get keepAtLeastOnePage => 'Keep at least one page in the saved copy.';
+
+  @override
+  String get selectPagesToExtract => 'Select one or more pages to extract.';
+
+  @override
+  String get saveOrganizedCopy => 'Save organized copy';
+
+  @override
+  String get pageOperationError => 'Could not process these pages:';
 }

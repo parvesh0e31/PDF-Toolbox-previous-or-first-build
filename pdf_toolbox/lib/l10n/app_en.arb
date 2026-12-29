@@ -45,5 +45,31 @@
   "enterPositivePageCount": "Enter a whole number greater than zero.",
   "split": "Split",
   "splitting": "Splitting...",
-  "splitError": "Could not split this PDF:"
+  "splitError": "Could not split this PDF:",
+  "managePages": "Organize pages",
+  "rotateSelected": "Rotate selected",
+  "deleteSelected": "Delete selected",
+  "extractSelected": "Extract selected",
+  "selectedPageCount": "Selected: {count}",
+  "@selectedPageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dragPagesToReorder": "Tap pages to select them. Drag to reorder.",
+  "rotationApplied": "Will be rotated in the saved copy",
+  "pageNumber": "Page {number}",
+  "@pageNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "keepAtLeastOnePage": "Keep at least one page in the saved copy.",
+  "selectPagesToExtract": "Select one or more pages to extract.",
+  "saveOrganizedCopy": "Save organized copy",
+  "pageOperationError": "Could not process these pages:"
 }

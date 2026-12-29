@@ -8,8 +8,12 @@ accounts, uploads, ads, or tracking.
 
 - Open and view a PDF selected from your device.
 - Add PDFs to a merge list, drag them into order, remove items, and merge.
+- Split a PDF into single pages, specified page ranges, or groups of N pages.
+- Organize pages from thumbnails: reorder, rotate, delete, or extract selected
+  pages into a separate PDF.
 - The merge operation writes a new PDF, checks its page count, and does not
   intentionally replace an existing file or change its inputs.
+- Page edits and extracted pages are saved as new, validated PDF files.
 - Merged output is saved in the platform's application documents folder. The
   app shows its location and offers an Open action.
 

@@ -327,6 +327,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not split this PDF:'**
   String get splitError;
+
+  /// No description provided for @managePages.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize pages'**
+  String get managePages;
+
+  /// No description provided for @rotateSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate selected'**
+  String get rotateSelected;
+
+  /// No description provided for @deleteSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete selected'**
+  String get deleteSelected;
+
+  /// No description provided for @extractSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract selected'**
+  String get extractSelected;
+
+  /// No description provided for @selectedPageCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {count}'**
+  String selectedPageCount(int count);
+
+  /// No description provided for @dragPagesToReorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap pages to select them. Drag to reorder.'**
+  String get dragPagesToReorder;
+
+  /// No description provided for @rotationApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Will be rotated in the saved copy'**
+  String get rotationApplied;
+
+  /// No description provided for @pageNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {number}'**
+  String pageNumber(int number);
+
+  /// No description provided for @keepAtLeastOnePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep at least one page in the saved copy.'**
+  String get keepAtLeastOnePage;
+
+  /// No description provided for @selectPagesToExtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Select one or more pages to extract.'**
+  String get selectPagesToExtract;
+
+  /// No description provided for @saveOrganizedCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Save organized copy'**
+  String get saveOrganizedCopy;
+
+  /// No description provided for @pageOperationError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not process these pages:'**
+  String get pageOperationError;
 }
 
 class _AppLocalizationsDelegate
