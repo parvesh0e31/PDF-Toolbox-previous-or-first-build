@@ -1,0 +1,230 @@
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../merge/merge_page.dart';
+import '../viewer/pdf_viewer_page.dart';
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final _searchController = TextEditingController();
+  final _recentFiles = <File>[];
+  int _destination = 0;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _openPdf([File? recent]) async {
+    final strings = AppLocalizations.of(context)!;
+    File? file = recent;
+    if (file == null) {
+      try {
+        final picked = await FilePicker.pickFile(
+          type: FileType.custom,
+          allowedExtensions: const ['pdf'],
+        );
+        if (picked == null) return;
+        final path = picked.path;
+        if (path == null) {
+          if (!mounted) return;
+          _showMessage(strings.filePathUnavailable);
+          return;
+        }
+        file = File(path);
+      } catch (error) {
+        if (mounted) {
+          _showMessage('${strings.pdfOpenError} $error');
+        }
+        return;
+      }
+    }
+
+    final selectedFile = file;
+    if (!mounted) return;
+    if (!await selectedFile.exists()) {
+      if (!mounted) return;
+      _showMessage(strings.pdfOpenError);
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      _recentFiles.removeWhere((item) => item.path == selectedFile.path);
+      _recentFiles.insert(0, selectedFile);
+      _destination = 0;
+    });
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => PdfViewerPage(file: selectedFile),
+      ),
+    );
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context)!;
+    final isDesktop = MediaQuery.sizeOf(context).width >= 850;
+    final content = _destination == 1
+        ? _buildRecent(strings)
+        : _buildHome(strings);
+
+    return Scaffold(
+      body: SafeArea(
+        child: Row(
+          children: [
+            if (isDesktop)
+              NavigationRail(
+                selectedIndex: _destination,
+                onDestinationSelected: (index) =>
+                    setState(() => _destination = index),
+                labelType: NavigationRailLabelType.all,
+                destinations: [
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.home_outlined),
+                    selectedIcon: const Icon(Icons.home),
+                    label: Text(strings.home),
+                  ),
+                  NavigationRailDestination(
+                    icon: const Icon(Icons.history_outlined),
+                    selectedIcon: const Icon(Icons.history),
+                    label: Text(strings.recent),
+                  ),
+                ],
+              ),
+            Expanded(child: content),
+          ],
+        ),
+      ),
+      bottomNavigationBar: isDesktop
+          ? null
+          : NavigationBar(
+              selectedIndex: _destination,
+              onDestinationSelected: (index) =>
+                  setState(() => _destination = index),
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home),
+                  label: strings.home,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.history_outlined),
+                  selectedIcon: const Icon(Icons.history),
+                  label: strings.recent,
+                ),
+              ],
+            ),
+    );
+  }
+
+  Widget _buildHome(AppLocalizations strings) {
+    final query = _searchController.text.trim().toLowerCase();
+    final showMerge =
+        query.isEmpty ||
+        strings.mergePdfs.toLowerCase().contains(query) ||
+        strings.organize.toLowerCase().contains(query);
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1050),
+        child: ListView(
+          padding: const EdgeInsets.all(24),
+          children: [
+            Text(
+              strings.appTitle,
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 20),
+            TextField(
+              controller: _searchController,
+              onChanged: (_) => setState(() {}),
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                hintText: strings.searchTools,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              height: 64,
+              child: FilledButton.icon(
+                onPressed: _openPdf,
+                icon: const Icon(Icons.picture_as_pdf_outlined),
+                label: Text(strings.openPdf),
+              ),
+            ),
+            const SizedBox(height: 28),
+            Text(
+              strings.organize,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 12),
+            if (showMerge)
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  minVerticalPadding: 20,
+                  leading: const CircleAvatar(child: Icon(Icons.call_merge)),
+                  title: Text(strings.mergePdfs),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const MergePage()),
+                  ),
+                ),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Text(strings.emptySearch),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRecent(AppLocalizations strings) {
+    if (_recentFiles.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(strings.noRecentFiles),
+        ),
+      );
+    }
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        Text(strings.recent, style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 12),
+        for (final file in _recentFiles)
+          ListTile(
+            leading: const Icon(Icons.picture_as_pdf_outlined),
+            title: Text(file.uri.pathSegments.last),
+            subtitle: Text(
+              file.path,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            onTap: () => _openPdf(file),
+          ),
+      ],
+    );
+  }
+}

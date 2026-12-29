@@ -1,0 +1,79 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'PDF Toolbox';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get recent => 'Recent';
+
+  @override
+  String get searchTools => 'Search tools';
+
+  @override
+  String get openPdf => 'Open PDF';
+
+  @override
+  String get organize => 'Organize';
+
+  @override
+  String get mergePdfs => 'Merge PDFs';
+
+  @override
+  String get addPdfs => 'Add PDFs';
+
+  @override
+  String get merge => 'Merge';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get noPdfsSelected => 'No PDFs selected yet.';
+
+  @override
+  String get selectAtLeastTwo => 'Choose at least two PDF files to merge.';
+
+  @override
+  String get choosePdfFiles => 'Choose PDF files';
+
+  @override
+  String get mergedSuccessfully => 'Merged PDF saved';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get merging => 'Merging PDFs…';
+
+  @override
+  String get noRecentFiles =>
+      'PDFs you open will appear here during this session.';
+
+  @override
+  String get pdfOpenError => 'Could not open this PDF.';
+
+  @override
+  String get mergeError => 'Could not merge these PDFs.';
+
+  @override
+  String get filePathUnavailable =>
+      'The selected file is not available as a local file.';
+
+  @override
+  String get emptySearch => 'No matching tools.';
+}

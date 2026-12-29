@@ -1,0 +1,58 @@
+# PDF Toolbox libraries and feature feasibility
+
+Checked against the current package documentation on 2026-12-29. Platform
+matrix below is native support for Android, Windows, macOS, and Linux (A/W/M/L).
+"Yes" means the package documents the capability on that target; it does not
+mean this app has implemented or tested it yet.
+
+| Feature | Candidate library | License | A/W/M/L | Limits and decision |
+|---|---|---|---|---|
+| View, zoom, render page thumbnails | `pdfrx` 3.9.1 + PDFium | MIT package; PDFium is BSD-style with bundled third-party notices to preserve | Yes / Yes / Yes / Yes | Requires Flutter 3.50/Dart 3.14 and native toolchains; Windows requires Developer Mode. Use as the viewer and render engine. |
+| Search PDF text, read bookmarks | `pdfrx` | MIT + PDFium notices | Yes / Yes / Yes / Yes | Search and outlines are documented. Scanned pages need OCR; bookmark editing is not established by the viewing API. |
+| Merge, split, extract, reorder, rotate pages | `pdfrx` document/page manipulation API | MIT + PDFium notices | Yes / Yes / Yes / Yes | Current docs cover combining, selecting/reordering pages, duplicate pages, and rotated page proxies. Test forms, links, outlines, annotations, and metadata preservation before relying on them. |
+| Compress PDFs including images | No verified safe direct dependency yet | — | — | Rasterizing whole pages can shrink files but destroys searchable/vector text and can reduce quality; do not present that as ordinary compression. Omit until image-object optimization is proven. |
+| PDF to PNG/JPEG at chosen DPI | `pdfrx`/PDFium rendering + Dart `image` 4.15.1 where encoding is needed | MIT for `image`; PDFium notices | Yes / Yes / Yes / Yes | Page rendering is supported; output DPI and memory use need per-page streaming and tests for large documents. |
+| Images to PDF, page size and margins | `pdfrx` image import and/or `pdf` 3.14.0 | MIT for pdfrx; Apache-2.0 for `pdf`; PDFium notices | Yes / Yes / Yes / Yes | pdfrx documents JPEG page import. Use image decoding to orient photos and make transparency white before embedding. Confirm mixed page sizes and quality with tests. |
+| Remove password with correct password | `pdfrx` / PDFium `PdfDocument.openFile` + `encodePdf(removeSecurity: true)` | MIT + PDFium notices | Yes / Yes / Yes / Yes | The API explicitly offers removal of document security after opening; still test owner/user-password behavior and ensure wrong passwords fail. It does not prove that adding encryption is supported. |
+| Add AES-256 password | No verified free library/API for all four targets | — | — | The reviewed pdfrx save API has `removeSecurity`, but no matching security-creation option. Do not add an "add password" button until a free all-target encryption API is verified. |
+| Annotations, signatures, form filling | No verified cross-platform implementation selected | — | — | Drawing overlays can be flattened but does not equal editable PDF annotations or interactive form filling; no fake implementation. |
+| Watermark/page numbers | `pdf` can generate new PDF content; overlaying existing PDFs needs a safe composition API | Apache-2.0 | Not yet established | Do not claim this is supported by page reassembly alone; wait for an API that overlays and preserves source page contents. |
+| Camera scan | Flutter `camera` 0.12.2 | BSD-3-Clause | Android yes; desktop no | Camera package documents Android/iOS/Web, not Windows/macOS/Linux. Android-only feature is possible, but crop/deskew and permission handling need implementation. |
+| Extract text/images | `pdfrx` / PDFium | MIT + PDFium notices | Yes / Yes / Yes / Yes | Current docs describe cancellable text extraction and embedded image extraction on native PDFium. Does not recognize text in scanned images. |
+| English/Hindi OCR | No verified maintained package for all four targets | — | — | The previously reviewed Flutter Tesseract fork is discontinued and only lists Android/iOS/Web. Do not include an OCR control until a maintained offline option is validated for desktop too. |
+| Edit document properties | `pdfrx` metadata API needs verification | MIT + PDFium notices | Not yet established | Reading properties is not proof that metadata can be safely rewritten. Omit pending API and preservation tests. |
+| Existing-text replacement (Beta) | No verified cross-platform content-editing API selected | — | — | Replacing text may require rebuilding glyphs, fonts, and layout; scanned PDFs have no text layer. Keep out unless fidelity can be honestly guaranteed. |
+| True redaction (Beta) | No verified cross-platform secure-redaction API selected | — | — | A black rectangle is not redaction. Must remove underlying content and verify extraction/search cannot recover it. Do not ship an appearance-only substitute. |
+| Native file picking | `file_picker` 13.6.3 | MIT | Yes / Yes / Yes / Yes | File access behavior differs by OS; use user-selected files and avoid broad filesystem permissions. |
+| Create/inspect images, EXIF orientation | `image` 4.15.1 | MIT | Yes / Yes / Yes / Yes | Pure Dart; docs cover EXIF metadata and orientation handling. Large images must be processed off the UI isolate. |
+
+## License and native-binary notes
+
+- `pdfrx` and `file_picker`: MIT.
+- `image`: MIT.
+- `pdf`: Apache License 2.0.
+- Flutter's `camera`: BSD 3-Clause; it is not selected for desktop targets.
+- PDFium uses a BSD-style license and ships with third-party components. The
+  final app must include the complete notices from the exact PDFium binaries
+  and every resolved Dart/native dependency.
+- No paid, subscription, or field-of-use-restricted library has been selected.
+- This is a feasibility review, not a finished legal audit. Before release,
+  generate notices from `pubspec.lock` and inspect native PDFium distribution
+  notices for the exact versions packaged.
+
+## Sources
+
+- [pdfrx package and platform support](https://pub.dev/packages/pdfrx)
+- [pdfrx license](https://pub.dev/packages/pdfrx/license)
+- [pdfrx engine save API](https://pub.dev/documentation/pdfrx_engine/latest/pdfrx_engine/PdfDocument/encodePdf.html)
+- [pdfrx engine streaming save API](https://pub.dev/documentation/pdfrx_engine/latest/pdfrx_engine/PdfDocumentSaving/saveTo.html)
+- [pdfrx engine license](https://pub.dev/packages/pdfrx_engine/license)
+- [pdfrx page manipulation guide](https://github.com/espresso3389/pdfrx/blob/master/doc/PDF-Page-Manipulation.md)
+- [pdfrx image import guide](https://github.com/espresso3389/pdfrx/blob/master/doc/Importing-Images-to-PDF.md)
+- [pdfrx docs index (search, bookmarks, text and image extraction)](https://github.com/espresso3389/pdfrx/blob/master/doc/README.md)
+- [pdfrx changelog](https://pub.dev/packages/pdfrx/changelog)
+- [Dart `pdf` package](https://pub.dev/packages/pdf)
+- [`file_picker` package](https://pub.dev/packages/file_picker)
+- [`image` package](https://pub.dev/packages/image)
+- [`camera` package](https://pub.dev/packages/camera)
+- [Flutter Tesseract fork status/platform listing](https://pub.dev/packages/flutter_tesseract_ocr)
