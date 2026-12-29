@@ -142,5 +142,13 @@
   "noEmbeddedImages": "No embedded images were found in this PDF.",
   "extractedText": "Extracted text",
   "close": "Close",
-  "edit": "Edit"
+  "edit": "Edit",
+  "secure": "Secure",
+  "removePassword": "Remove PDF password",
+  "removingPassword": "Removing password...",
+  "passwordRemovalHelp": "Enter the correct document password when asked. A new unprotected copy is created; the original is not changed. The password is not saved.",
+  "pdfPasswordRequired": "Enter the PDF password",
+  "password": "Password",
+  "continueAction": "Continue",
+  "passwordRemovalError": "Could not remove PDF protection:"
 }

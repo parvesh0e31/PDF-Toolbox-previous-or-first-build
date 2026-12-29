@@ -312,4 +312,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get edit => 'Edit';
+
+  @override
+  String get secure => 'Secure';
+
+  @override
+  String get removePassword => 'Remove PDF password';
+
+  @override
+  String get removingPassword => 'Removing password...';
+
+  @override
+  String get passwordRemovalHelp =>
+      'Enter the correct document password when asked. A new unprotected copy is created; the original is not changed. The password is not saved.';
+
+  @override
+  String get pdfPasswordRequired => 'Enter the PDF password';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String get passwordRemovalError => 'Could not remove PDF protection:';
 }

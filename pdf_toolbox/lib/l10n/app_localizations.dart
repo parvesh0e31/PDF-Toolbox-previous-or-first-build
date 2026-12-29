@@ -663,6 +663,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit'**
   String get edit;
+
+  /// No description provided for @secure.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure'**
+  String get secure;
+
+  /// No description provided for @removePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove PDF password'**
+  String get removePassword;
+
+  /// No description provided for @removingPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing password...'**
+  String get removingPassword;
+
+  /// No description provided for @passwordRemovalHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the correct document password when asked. A new unprotected copy is created; the original is not changed. The password is not saved.'**
+  String get passwordRemovalHelp;
+
+  /// No description provided for @pdfPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the PDF password'**
+  String get pdfPasswordRequired;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAction;
+
+  /// No description provided for @passwordRemovalError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove PDF protection:'**
+  String get passwordRemovalError;
 }
 
 class _AppLocalizationsDelegate

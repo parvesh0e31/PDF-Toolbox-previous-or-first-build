@@ -13,7 +13,7 @@ mean this app has implemented or tested it yet.
 | Compress PDFs including images | No verified safe direct dependency yet | — | — | Rasterizing whole pages can shrink files but destroys searchable/vector text and can reduce quality; do not present that as ordinary compression. Omit until image-object optimization is proven. |
 | PDF to PNG/JPEG at chosen DPI | `pdfrx`/PDFium rendering + Dart `image` 4.15.1 where encoding is needed | MIT for `image`; PDFium notices | Yes / Yes / Yes / Yes | Page rendering is supported; output DPI and memory use need per-page streaming and tests for large documents. |
 | Images to PDF, page size and margins | `pdfrx` 3.9.1 + Dart `image` 4.15.1 | MIT for both; PDFium notices | Yes / Yes / Yes / Yes | Implemented with ordered pages, A4/Letter/image-sized output, margins, EXIF orientation, a white background for transparency, image downscaling, and generated-file tests. |
-| Remove password with correct password | `pdfrx` / PDFium `PdfDocument.openFile` + `encodePdf(removeSecurity: true)` | MIT + PDFium notices | Yes / Yes / Yes / Yes | The API explicitly offers removal of document security after opening; still test owner/user-password behavior and ensure wrong passwords fail. It does not prove that adding encryption is supported. |
+| Remove password with correct password | `pdfrx` / PDFium `PdfDocument.openFile` + `PdfDocument.saveTo(removeSecurity: true)` | MIT + PDFium notices | Yes / Yes / Yes / Yes | Implemented as a new validated copy, with prompt-only password handling, streaming output, and AES-256 tests for correct user/owner passwords, wrong-password rejection, and no-overwrite/source preservation. It does not prove that adding encryption is supported. |
 | Add AES-256 password | No verified free library/API for all four targets | — | — | The reviewed pdfrx save API has `removeSecurity`, but no matching security-creation option. Do not add an "add password" button until a free all-target encryption API is verified. |
 | Annotations, signatures, form filling | No verified cross-platform implementation selected | — | — | Drawing overlays can be flattened but does not equal editable PDF annotations or interactive form filling; no fake implementation. |
 | Watermark/page numbers | `pdf` can generate new PDF content; overlaying existing PDFs needs a safe composition API | Apache-2.0 | Not yet established | Do not claim this is supported by page reassembly alone; wait for an API that overlays and preserves source page contents. |
@@ -46,6 +46,7 @@ mean this app has implemented or tested it yet.
 - [pdfrx license](https://pub.dev/packages/pdfrx/license)
 - [pdfrx engine save API](https://pub.dev/documentation/pdfrx_engine/latest/pdfrx_engine/PdfDocument/encodePdf.html)
 - [pdfrx engine streaming save API](https://pub.dev/documentation/pdfrx_engine/latest/pdfrx_engine/PdfDocumentSaving/saveTo.html)
+- [pdfrx password provider API](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfDocument/openFile.html)
 - [pdfrx engine license](https://pub.dev/packages/pdfrx_engine/license)
 - [pdfrx page manipulation guide](https://github.com/espresso3389/pdfrx/blob/master/doc/PDF-Page-Manipulation.md)
 - [pdfrx image import guide](https://github.com/espresso3389/pdfrx/blob/master/doc/Importing-Images-to-PDF.md)
