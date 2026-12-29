@@ -171,4 +171,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pageOperationError => 'Could not process these pages:';
+
+  @override
+  String get convert => 'Convert';
+
+  @override
+  String get pdfToImages => 'PDF to images';
+
+  @override
+  String get imageDpi => 'Image resolution';
+
+  @override
+  String get imageFormat => 'Image format';
+
+  @override
+  String get imageOutputLocation =>
+      'Images are saved in the app\'s documents folder.';
+
+  @override
+  String get pdfContainsNoPages => 'This PDF has no pages.';
+
+  @override
+  String get pdfToImagesError => 'Could not export PDF pages:';
+
+  @override
+  String get export => 'Export images';
+
+  @override
+  String get exporting => 'Exporting images...';
+
+  @override
+  String exportProgress(int completed, int total) {
+    return '$completed of $total pages exported';
+  }
 }

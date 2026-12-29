@@ -11,9 +11,12 @@ accounts, uploads, ads, or tracking.
 - Split a PDF into single pages, specified page ranges, or groups of N pages.
 - Organize pages from thumbnails: reorder, rotate, delete, or extract selected
   pages into a separate PDF.
+- Export every PDF page as PNG or JPEG at 72, 150, or 300 DPI.
 - The merge operation writes a new PDF, checks its page count, and does not
   intentionally replace an existing file or change its inputs.
 - Page edits and extracted pages are saved as new, validated PDF files.
+- Image files from a PDF are saved in the app documents folder, validated, and
+  previewable in the app.
 - Merged output is saved in the platform's application documents folder. The
   app shows its location and offers an Open action.
 

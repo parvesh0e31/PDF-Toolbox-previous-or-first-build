@@ -71,5 +71,25 @@
   "keepAtLeastOnePage": "Keep at least one page in the saved copy.",
   "selectPagesToExtract": "Select one or more pages to extract.",
   "saveOrganizedCopy": "Save organized copy",
-  "pageOperationError": "Could not process these pages:"
+  "pageOperationError": "Could not process these pages:",
+  "convert": "Convert",
+  "pdfToImages": "PDF to images",
+  "imageDpi": "Image resolution",
+  "imageFormat": "Image format",
+  "imageOutputLocation": "Images are saved in the app's documents folder.",
+  "pdfContainsNoPages": "This PDF has no pages.",
+  "pdfToImagesError": "Could not export PDF pages:",
+  "export": "Export images",
+  "exporting": "Exporting images...",
+  "exportProgress": "{completed} of {total} pages exported",
+  "@exportProgress": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

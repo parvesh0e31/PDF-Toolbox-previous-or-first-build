@@ -399,6 +399,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not process these pages:'**
   String get pageOperationError;
+
+  /// No description provided for @convert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert'**
+  String get convert;
+
+  /// No description provided for @pdfToImages.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF to images'**
+  String get pdfToImages;
+
+  /// No description provided for @imageDpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Image resolution'**
+  String get imageDpi;
+
+  /// No description provided for @imageFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Image format'**
+  String get imageFormat;
+
+  /// No description provided for @imageOutputLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Images are saved in the app\'s documents folder.'**
+  String get imageOutputLocation;
+
+  /// No description provided for @pdfContainsNoPages.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF has no pages.'**
+  String get pdfContainsNoPages;
+
+  /// No description provided for @pdfToImagesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export PDF pages:'**
+  String get pdfToImagesError;
+
+  /// No description provided for @export.
+  ///
+  /// In en, this message translates to:
+  /// **'Export images'**
+  String get export;
+
+  /// No description provided for @exporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting images...'**
+  String get exporting;
+
+  /// No description provided for @exportProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} pages exported'**
+  String exportProgress(int completed, int total);
 }
 
 class _AppLocalizationsDelegate

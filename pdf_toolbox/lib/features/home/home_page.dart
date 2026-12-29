@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../convert/pdf_to_images_page.dart';
 import '../merge/merge_page.dart';
 import '../pages/page_organizer_page.dart';
 import '../split/split_page.dart';
@@ -149,7 +150,12 @@ class _HomePageState extends State<HomePage> {
         query.isEmpty ||
         strings.managePages.toLowerCase().contains(query) ||
         strings.organize.toLowerCase().contains(query);
-    final hasMatchingTool = showMerge || showSplit || showPageOrganizer;
+    final showPdfToImages =
+        query.isEmpty ||
+        strings.pdfToImages.toLowerCase().contains(query) ||
+        strings.convert.toLowerCase().contains(query);
+    final hasMatchingTool =
+        showMerge || showSplit || showPageOrganizer || showPdfToImages;
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1050),
@@ -236,6 +242,30 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ),
+            if (showPdfToImages) ...[
+              const SizedBox(height: 24),
+              Text(
+                strings.convert,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 12),
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  minVerticalPadding: 20,
+                  leading: const CircleAvatar(
+                    child: Icon(Icons.image_outlined),
+                  ),
+                  title: Text(strings.pdfToImages),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const PdfToImagesPage(),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),

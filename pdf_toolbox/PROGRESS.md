@@ -15,6 +15,9 @@ Last updated: 2026-12-29
 - Implemented the Material 3 app shell, local PDF opening/viewing, reorderable
   merge screen, page splitting, thumbnail-based page organization, and safe
   temporary-file output for PDF operations.
+- Implemented PNG/JPEG export for PDF pages at 72, 150, and 300 DPI, with
+  per-page progress, cancellation, bounded render dimensions, output
+  validation, and image encoding off the UI isolate.
 - Installed Flutter source tag 3.50.1 and verified Dart 3.14.0.
 - Generated Android, Windows, macOS, and Linux project scaffolding.
 - Resolved app dependencies, including `pdfrx` 3.9.1 and `material_ui` 1.14.0.
@@ -27,7 +30,7 @@ Last updated: 2026-12-29
 - `dart format lib test`: passed.
 - `flutter analyze`: passed with no issues.
 - `flutter test`: passed; merge, split, page organization, range parsing, and
-  output transaction tests use generated PDFs and temporary files.
+  PDF-to-image export tests use generated PDFs and temporary files.
 - `flutter pub get`: passed.
 - Attempted `flutter build macos`; Flutter could prepare its framework, but
   the app build stopped because full Xcode is not installed.
@@ -41,15 +44,15 @@ Last updated: 2026-12-29
 - The GitHub Actions workflow's Android, Windows, macOS, and Linux builds are
   pending or in progress; the run must finish to verify them.
 - Large/damaged/encrypted files, cross-platform PDF fidelity, accessibility,
-  and operations other than basic viewing and merging.
+  and untested formats/documents.
 - Requested installer formats, signing, complete license notices, and
   distribution readiness.
 
 ## Next
 
 1. Verify and repair all four platform builds based on the active Actions run.
-2. Implement PDF-to-image export and image-to-PDF conversion with generated
-   fixture tests and resource-safe processing.
+2. Implement images-to-PDF conversion with EXIF orientation, white behind
+   transparency, page-size/margin options, and generated-file tests.
 3. Implement other documented, reliable PDF operations, one at a time.
 4. Add user-selected output saving/sharing, polish the app screens, and package
    the requested installers.
