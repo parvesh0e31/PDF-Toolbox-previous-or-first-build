@@ -18,6 +18,8 @@ Last updated: 2026-12-29
 - Installed Flutter source tag 3.50.1 and verified Dart 3.14.0.
 - Generated Android, Windows, macOS, and Linux project scaffolding.
 - Resolved app dependencies, including `pdfrx` 3.9.1 and `material_ui` 1.14.0.
+- Started the split implementation: every page, page ranges, and every N pages,
+  with page-count validation and cancellation support.
 - Added GitHub Actions jobs for analysis/tests and per-platform builds. The
   workflow has not run yet; its artifacts are app bundles, not final
   installers.
@@ -26,7 +28,8 @@ Last updated: 2026-12-29
 
 - `dart format lib test`: passed.
 - `flutter analyze`: passed with no issues.
-- `flutter test`: passed; seven tests use generated PDFs and temporary files.
+- `flutter test`: passed; merge, split, range parsing, and output transaction
+  tests use generated PDFs and temporary files.
 - `flutter pub get`: passed.
 - Attempted `flutter build macos`; Flutter could prepare its framework, but
   the app build stopped because full Xcode is not installed.

@@ -225,6 +225,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No matching tools.'**
   String get emptySearch;
+
+  /// No description provided for @splitPdfs.
+  ///
+  /// In en, this message translates to:
+  /// **'Split PDF'**
+  String get splitPdfs;
+
+  /// No description provided for @selectPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF'**
+  String get selectPdf;
+
+  /// No description provided for @selectPdfFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF first.'**
+  String get selectPdfFirst;
+
+  /// No description provided for @pageCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages: {count}'**
+  String pageCount(int count);
+
+  /// No description provided for @preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get preview;
+
+  /// No description provided for @splitMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Split method'**
+  String get splitMode;
+
+  /// No description provided for @everyPage.
+  ///
+  /// In en, this message translates to:
+  /// **'One PDF per page'**
+  String get everyPage;
+
+  /// No description provided for @byPageRange.
+  ///
+  /// In en, this message translates to:
+  /// **'By page range'**
+  String get byPageRange;
+
+  /// No description provided for @everyNPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Every N pages'**
+  String get everyNPages;
+
+  /// No description provided for @pageRanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Page ranges'**
+  String get pageRanges;
+
+  /// No description provided for @pageRangesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: 1-3,5-7'**
+  String get pageRangesHint;
+
+  /// No description provided for @pagesPerFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages per PDF'**
+  String get pagesPerFile;
+
+  /// No description provided for @splitOutputLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Output files are saved in the app\'s documents folder.'**
+  String get splitOutputLocation;
+
+  /// No description provided for @enterPositivePageCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number greater than zero.'**
+  String get enterPositivePageCount;
+
+  /// No description provided for @split.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get split;
+
+  /// No description provided for @splitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Splitting...'**
+  String get splitting;
+
+  /// No description provided for @splitError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not split this PDF:'**
+  String get splitError;
 }
 
 class _AppLocalizationsDelegate

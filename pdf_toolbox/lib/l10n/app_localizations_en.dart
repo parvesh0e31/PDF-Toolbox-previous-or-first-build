@@ -76,4 +76,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptySearch => 'No matching tools.';
+
+  @override
+  String get splitPdfs => 'Split PDF';
+
+  @override
+  String get selectPdf => 'Choose a PDF';
+
+  @override
+  String get selectPdfFirst => 'Choose a PDF first.';
+
+  @override
+  String pageCount(int count) {
+    return 'Pages: $count';
+  }
+
+  @override
+  String get preview => 'Preview';
+
+  @override
+  String get splitMode => 'Split method';
+
+  @override
+  String get everyPage => 'One PDF per page';
+
+  @override
+  String get byPageRange => 'By page range';
+
+  @override
+  String get everyNPages => 'Every N pages';
+
+  @override
+  String get pageRanges => 'Page ranges';
+
+  @override
+  String get pageRangesHint => 'Example: 1-3,5-7';
+
+  @override
+  String get pagesPerFile => 'Pages per PDF';
+
+  @override
+  String get splitOutputLocation =>
+      'Output files are saved in the app\'s documents folder.';
+
+  @override
+  String get enterPositivePageCount =>
+      'Enter a whole number greater than zero.';
+
+  @override
+  String get split => 'Split';
+
+  @override
+  String get splitting => 'Splitting...';
+
+  @override
+  String get splitError => 'Could not split this PDF:';
 }

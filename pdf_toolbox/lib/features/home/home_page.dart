@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../merge/merge_page.dart';
+import '../split/split_page.dart';
 import '../viewer/pdf_viewer_page.dart';
 
 class HomePage extends StatefulWidget {
@@ -139,6 +140,10 @@ class _HomePageState extends State<HomePage> {
         query.isEmpty ||
         strings.mergePdfs.toLowerCase().contains(query) ||
         strings.organize.toLowerCase().contains(query);
+    final showSplit =
+        query.isEmpty ||
+        strings.splitPdfs.toLowerCase().contains(query) ||
+        strings.organize.toLowerCase().contains(query);
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1050),
@@ -188,10 +193,25 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               )
-            else
+            else if (!showSplit)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 20),
                 child: Text(strings.emptySearch),
+              )
+            else
+              const SizedBox.shrink(),
+            if (showSplit)
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  minVerticalPadding: 20,
+                  leading: const CircleAvatar(child: Icon(Icons.call_split)),
+                  title: Text(strings.splitPdfs),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const SplitPage()),
+                  ),
+                ),
               ),
           ],
         ),
