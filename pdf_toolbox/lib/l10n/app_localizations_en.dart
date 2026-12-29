@@ -273,4 +273,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextMatch => 'Next match';
+
+  @override
+  String get extractContent => 'Extract text and images';
+
+  @override
+  String get extractText => 'Text';
+
+  @override
+  String get extractImages => 'Images';
+
+  @override
+  String get extractContentHelp =>
+      'Text extraction reads selectable text; it does not recognize scanned pages. Image extraction saves embedded image objects, not a screenshot of the whole page.';
+
+  @override
+  String get extract => 'Extract';
+
+  @override
+  String get extracting => 'Extracting...';
+
+  @override
+  String extractProgress(int completed, int total) {
+    return 'Processed $completed of $total pages';
+  }
+
+  @override
+  String get extractError => 'Could not extract PDF content:';
+
+  @override
+  String get noEmbeddedImages => 'No embedded images were found in this PDF.';
+
+  @override
+  String get extractedText => 'Extracted text';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get edit => 'Edit';
 }

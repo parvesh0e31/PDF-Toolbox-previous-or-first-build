@@ -11,6 +11,8 @@ accounts, uploads, ads, or tracking.
   the page.
 - Recent PDFs are remembered locally by file path, up to 20 files; no document
   contents are saved in the history.
+- Extract selectable text to a page-labeled text file, or extract embedded
+  image objects to PNG files. Text extraction does not perform OCR.
 - Add PDFs to a merge list, drag them into order, remove items, and merge.
 - Split a PDF into single pages, specified page ranges, or groups of N pages.
 - Organize pages from thumbnails: reorder, rotate, delete, or extract selected

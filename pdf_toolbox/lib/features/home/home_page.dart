@@ -7,6 +7,7 @@ import '../../data/recent_files_store.dart';
 import '../../l10n/app_localizations.dart';
 import '../convert/images_to_pdf_page.dart';
 import '../convert/pdf_to_images_page.dart';
+import '../extract/pdf_extract_page.dart';
 import '../merge/merge_page.dart';
 import '../pages/page_organizer_page.dart';
 import '../split/split_page.dart';
@@ -198,12 +199,17 @@ class _HomePageState extends State<HomePage> {
         query.isEmpty ||
         strings.imagesToPdf.toLowerCase().contains(query) ||
         strings.convert.toLowerCase().contains(query);
+    final showExtract =
+        query.isEmpty ||
+        strings.extractContent.toLowerCase().contains(query) ||
+        strings.edit.toLowerCase().contains(query);
     final hasMatchingTool =
         showMerge ||
         showSplit ||
         showPageOrganizer ||
         showPdfToImages ||
-        showImagesToPdf;
+        showImagesToPdf ||
+        showExtract;
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1050),
@@ -332,6 +338,23 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
             ],
+            if (showExtract)
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  minVerticalPadding: 20,
+                  leading: const CircleAvatar(
+                    child: Icon(Icons.file_download_outlined),
+                  ),
+                  title: Text(strings.extractContent),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const PdfExtractPage(),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),

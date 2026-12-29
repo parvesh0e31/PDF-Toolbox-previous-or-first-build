@@ -591,6 +591,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next match'**
   String get nextMatch;
+
+  /// No description provided for @extractContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract text and images'**
+  String get extractContent;
+
+  /// No description provided for @extractText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get extractText;
+
+  /// No description provided for @extractImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get extractImages;
+
+  /// No description provided for @extractContentHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Text extraction reads selectable text; it does not recognize scanned pages. Image extraction saves embedded image objects, not a screenshot of the whole page.'**
+  String get extractContentHelp;
+
+  /// No description provided for @extract.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract'**
+  String get extract;
+
+  /// No description provided for @extracting.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracting...'**
+  String get extracting;
+
+  /// No description provided for @extractProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Processed {completed} of {total} pages'**
+  String extractProgress(int completed, int total);
+
+  /// No description provided for @extractError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not extract PDF content:'**
+  String get extractError;
+
+  /// No description provided for @noEmbeddedImages.
+  ///
+  /// In en, this message translates to:
+  /// **'No embedded images were found in this PDF.'**
+  String get noEmbeddedImages;
+
+  /// No description provided for @extractedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracted text'**
+  String get extractedText;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
 }
 
 class _AppLocalizationsDelegate
