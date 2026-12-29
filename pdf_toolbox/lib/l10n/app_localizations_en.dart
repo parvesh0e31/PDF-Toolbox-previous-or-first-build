@@ -337,4 +337,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordRemovalError => 'Could not remove PDF protection:';
+
+  @override
+  String get selectPages => 'Select pages';
+
+  @override
+  String get choosePagesToSplit => 'Select at least one page to split.';
 }

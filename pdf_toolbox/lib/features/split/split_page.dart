@@ -7,6 +7,7 @@ import 'package:pdfrx/pdfrx.dart';
 
 import '../../core/pdf_split_service.dart';
 import '../../l10n/app_localizations.dart';
+import '../pages/pdf_page_thumbnail.dart';
 import '../viewer/pdf_viewer_page.dart';
 import 'page_range_parser.dart';
 
@@ -21,6 +22,8 @@ class _SplitPageState extends State<SplitPage> {
   final _service = PdfSplitService();
   final _rangeController = TextEditingController(text: '1');
   final _pagesPerFileController = TextEditingController(text: '1');
+  final _selectedPages = <int>{};
+  PdfDocument? _document;
   File? _input;
   int? _pageCount;
   int _mode = 0;
@@ -31,6 +34,7 @@ class _SplitPageState extends State<SplitPage> {
 
   @override
   void dispose() {
+    _document?.dispose();
     _rangeController.dispose();
     _pagesPerFileController.dispose();
     super.dispose();
@@ -53,11 +57,16 @@ class _SplitPageState extends State<SplitPage> {
       final file = File(path);
       final document = await PdfDocument.openFile(path);
       final pageCount = document.pages.length;
-      await document.dispose();
-      if (!mounted) return;
+      if (!mounted) {
+        await document.dispose();
+        return;
+      }
+      await _document?.dispose();
       setState(() {
+        _document = document;
         _input = file;
         _pageCount = pageCount;
+        _selectedPages.clear();
         _outputs = [];
         _errorMessage = null;
       });
@@ -83,7 +92,7 @@ class _SplitPageState extends State<SplitPage> {
         ];
       } else if (_mode == 1) {
         pageGroups = parsePageRanges(_rangeController.text, pageCount);
-      } else {
+      } else if (_mode == 2) {
         final pagesPerFile = int.tryParse(_pagesPerFileController.text);
         if (pagesPerFile == null || pagesPerFile < 1) {
           _showError(strings.enterPositivePageCount);
@@ -99,6 +108,15 @@ class _SplitPageState extends State<SplitPage> {
               )
                 page,
             ],
+        ];
+      } else {
+        final selected = _selectedPages.toList()..sort();
+        if (selected.isEmpty) {
+          _showError(strings.choosePagesToSplit);
+          return;
+        }
+        pageGroups = [
+          for (final page in selected) [page],
         ];
       }
     } on Object catch (error) {
@@ -178,6 +196,7 @@ class _SplitPageState extends State<SplitPage> {
                   DropdownMenuItem(value: 0, child: Text(strings.everyPage)),
                   DropdownMenuItem(value: 1, child: Text(strings.byPageRange)),
                   DropdownMenuItem(value: 2, child: Text(strings.everyNPages)),
+                  DropdownMenuItem(value: 3, child: Text(strings.selectPages)),
                 ],
                 onChanged: _isSplitting
                     ? null
@@ -201,6 +220,71 @@ class _SplitPageState extends State<SplitPage> {
                   enabled: !_isSplitting,
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(labelText: strings.pagesPerFile),
+                ),
+              ],
+              if (_mode == 3 && _document != null) ...[
+                const SizedBox(height: 8),
+                Text(strings.selectedPageCount(_selectedPages.length)),
+                SizedBox(
+                  height: 260,
+                  child: GridView.builder(
+                    itemCount: _document!.pages.length,
+                    gridDelegate:
+                        const SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 150,
+                          mainAxisExtent: 180,
+                          crossAxisSpacing: 8,
+                          mainAxisSpacing: 8,
+                        ),
+                    itemBuilder: (context, index) {
+                      final pageNumber = index + 1;
+                      final isSelected = _selectedPages.contains(pageNumber);
+                      return Card(
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          onTap: _isSplitting
+                              ? null
+                              : () => setState(() {
+                                  if (isSelected) {
+                                    _selectedPages.remove(pageNumber);
+                                  } else {
+                                    _selectedPages.add(pageNumber);
+                                  }
+                                  _outputs = [];
+                                }),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8),
+                                  child: PdfPageThumbnail(
+                                    page: _document!.pages[index],
+                                  ),
+                                ),
+                              ),
+                              CheckboxListTile(
+                                dense: true,
+                                value: isSelected,
+                                title: Text(strings.pageNumber(pageNumber)),
+                                controlAffinity:
+                                    ListTileControlAffinity.leading,
+                                onChanged: _isSplitting
+                                    ? null
+                                    : (value) => setState(() {
+                                        if (value ?? false) {
+                                          _selectedPages.add(pageNumber);
+                                        } else {
+                                          _selectedPages.remove(pageNumber);
+                                        }
+                                        _outputs = [];
+                                      }),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ],
               const SizedBox(height: 12),

@@ -27,6 +27,8 @@ Last updated: 2026-12-29
   PDF paths capped at 20 entries.
 - Added page-labeled selectable-text extraction and embedded image-to-PNG
   extraction with temporary-file validation and cancellation between pages.
+- Added thumbnail-based split selection so users can choose specific pages
+  visually in addition to page ranges and fixed-size groups.
 - Added PDF password removal: the correct password is requested only when
   needed, a new unprotected copy is streamed to a temporary file, and the
   original is left unchanged. Generated unencrypted-file tests cover output

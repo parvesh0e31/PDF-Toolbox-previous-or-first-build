@@ -150,5 +150,7 @@
   "pdfPasswordRequired": "Enter the PDF password",
   "password": "Password",
   "continueAction": "Continue",
-  "passwordRemovalError": "Could not remove PDF protection:"
+  "passwordRemovalError": "Could not remove PDF protection:",
+  "selectPages": "Select pages",
+  "choosePagesToSplit": "Select at least one page to split."
 }

@@ -711,6 +711,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not remove PDF protection:'**
   String get passwordRemovalError;
+
+  /// No description provided for @selectPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Select pages'**
+  String get selectPages;
+
+  /// No description provided for @choosePagesToSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one page to split.'**
+  String get choosePagesToSplit;
 }
 
 class _AppLocalizationsDelegate
