@@ -34,6 +34,8 @@ Last updated: 2026-12-29
   original is left unchanged. Tests cover output validation, source
   preservation, damaged input, no-overwrite handling, and a generated AES-256
   fixture with correct user/owner and wrong passwords.
+- Enabled sandboxed macOS builds to read files explicitly selected by the
+  user, for both debug/profile and release builds.
 - Installed Flutter source tag 3.50.1 and verified Dart 3.14.0.
 - Generated Android, Windows, macOS, and Linux project scaffolding.
 - Resolved app dependencies, including `pdfrx` 3.9.1 and `material_ui` 1.14.0.
@@ -58,6 +60,9 @@ Last updated: 2026-12-29
 ## Not tested
 
 - App launch and interactive UI on a real device.
+- Rebuilt and retested the macOS PDF picker after adding selected-file read
+  access; the entitlement property lists validate, but the currently
+  downloaded app predates this fix.
 - Current-revision Android, Windows, macOS, and Linux application builds. An
   older pushed revision passed Android, Windows, and Linux CI builds, but its
   macOS job was cancelled. This host lacks the Android SDK and full Xcode;
