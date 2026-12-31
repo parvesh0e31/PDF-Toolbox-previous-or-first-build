@@ -343,4 +343,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get choosePagesToSplit => 'Select at least one page to split.';
+
+  @override
+  String get saveCopy => 'Save a copy';
+
+  @override
+  String get savingCopy => 'Saving...';
+
+  @override
+  String outputSavedTo(String path) {
+    return 'Saved copy to $path';
+  }
+
+  @override
+  String get outputSaveError => 'Could not save a copy:';
+
+  @override
+  String get outputAlreadyAtLocation => 'The file is already at that location.';
 }

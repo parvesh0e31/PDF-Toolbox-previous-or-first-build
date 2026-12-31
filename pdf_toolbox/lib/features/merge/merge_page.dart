@@ -7,6 +7,7 @@ import 'package:pdfrx/pdfrx.dart';
 
 import '../../core/pdf_merge_service.dart';
 import '../../l10n/app_localizations.dart';
+import '../shared/save_output_button.dart';
 import '../viewer/pdf_viewer_page.dart';
 
 class MergePage extends StatefulWidget {
@@ -218,6 +219,7 @@ class _MergePageState extends State<MergePage> {
                     ),
                     if (_mergedFile != null) ...[
                       const SizedBox(width: 12),
+                      SaveOutputButton(file: _mergedFile!),
                       IconButton.filledTonal(
                         tooltip: strings.open,
                         onPressed: () => Navigator.of(context).push(

@@ -7,6 +7,7 @@ import 'package:pdfrx/pdfrx.dart';
 
 import '../../core/pdf_content_extraction_service.dart';
 import '../../l10n/app_localizations.dart';
+import '../shared/save_output_button.dart';
 import '../viewer/pdf_viewer_page.dart';
 
 enum _ExtractionKind { text, images }
@@ -256,10 +257,16 @@ class _PdfExtractPageState extends State<PdfExtractPage> {
                           : Icons.text_snippet_outlined,
                     ),
                     title: Text(output.uri.pathSegments.last),
-                    subtitle: Text(
-                      output.path,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          output.path,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        SaveOutputButton(file: output),
+                      ],
                     ),
                     trailing: IconButton(
                       tooltip: strings.preview,

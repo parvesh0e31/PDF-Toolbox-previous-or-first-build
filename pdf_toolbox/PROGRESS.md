@@ -35,7 +35,13 @@ Last updated: 2026-12-29
   preservation, damaged input, no-overwrite handling, and a generated AES-256
   fixture with correct user/owner and wrong passwords.
 - Enabled sandboxed macOS builds to read files explicitly selected by the
-  user, for both debug/profile and release builds.
+  user and save copies to a user-selected location, for both debug/profile
+  and release builds.
+- Added a native save-location action for generated PDFs, images, and extracted
+  text so users can copy completed results out of the app's private documents
+  folder.
+- Added a tested copy helper that preserves output extensions and handles
+  selecting the original location without duplicating the file.
 - Installed Flutter source tag 3.50.1 and verified Dart 3.14.0.
 - Generated Android, Windows, macOS, and Linux project scaffolding.
 - Resolved app dependencies, including `pdfrx` 3.9.1 and `material_ui` 1.14.0.
@@ -53,6 +59,8 @@ Last updated: 2026-12-29
   image conversion, text/image extraction, and recent-file store tests use
   generated files. Password removal also passed tests for AES-256 user and
   owner passwords, wrong-password rejection, cleanup, and source preservation.
+  Output-copy tests cover extension preservation, creating the selected copy,
+  and selecting the source location. The suite reports 36 passing tests.
 - `flutter pub get`: passed.
 - Attempted `flutter build macos`; Flutter could prepare its framework, but
   the app build stopped because full Xcode is not installed.
@@ -60,9 +68,9 @@ Last updated: 2026-12-29
 ## Not tested
 
 - App launch and interactive UI on a real device.
-- Rebuilt and retested the macOS PDF picker after adding selected-file read
-  access; the entitlement property lists validate, but the currently
-  downloaded app predates this fix.
+- Not yet tested the native save-location dialog on real devices/desktop
+  builds. The entitlement property lists validate, but the currently
+  downloaded app predates these file access changes.
 - Current-revision Android, Windows, macOS, and Linux application builds. An
   older pushed revision passed Android, Windows, and Linux CI builds, but its
   macOS job was cancelled. This host lacks the Android SDK and full Xcode;

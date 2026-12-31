@@ -8,6 +8,7 @@ import 'package:pdfrx/pdfrx.dart';
 import '../../core/pdf_split_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../pages/pdf_page_thumbnail.dart';
+import '../shared/save_output_button.dart';
 import '../viewer/pdf_viewer_page.dart';
 import 'page_range_parser.dart';
 
@@ -320,10 +321,16 @@ class _SplitPageState extends State<SplitPage> {
                   child: ListTile(
                     leading: const Icon(Icons.picture_as_pdf_outlined),
                     title: Text(output.uri.pathSegments.last),
-                    subtitle: Text(
-                      output.path,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          output.path,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        SaveOutputButton(file: output),
+                      ],
                     ),
                     trailing: IconButton(
                       tooltip: strings.open,

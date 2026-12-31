@@ -8,6 +8,7 @@ import 'package:pdfrx/pdfrx.dart';
 import '../../core/pdf_page_organizer_service.dart';
 import '../../l10n/app_localizations.dart';
 import 'pdf_page_thumbnail.dart';
+import '../shared/save_output_button.dart';
 import '../viewer/pdf_viewer_page.dart';
 
 class PageOrganizerPage extends StatefulWidget {
@@ -310,10 +311,16 @@ class _PageOrganizerPageState extends State<PageOrganizerPage> {
               child: ListTile(
                 leading: const Icon(Icons.check_circle_outline),
                 title: Text(output.uri.pathSegments.last),
-                subtitle: Text(
-                  output.path,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      output.path,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    SaveOutputButton(file: output),
+                  ],
                 ),
                 trailing: IconButton(
                   tooltip: strings.open,

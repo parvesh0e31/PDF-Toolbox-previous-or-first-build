@@ -152,5 +152,17 @@
   "continueAction": "Continue",
   "passwordRemovalError": "Could not remove PDF protection:",
   "selectPages": "Select pages",
-  "choosePagesToSplit": "Select at least one page to split."
+  "choosePagesToSplit": "Select at least one page to split.",
+  "saveCopy": "Save a copy",
+  "savingCopy": "Saving...",
+  "outputSavedTo": "Saved copy to {path}",
+  "@outputSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "outputSaveError": "Could not save a copy:",
+  "outputAlreadyAtLocation": "The file is already at that location."
 }

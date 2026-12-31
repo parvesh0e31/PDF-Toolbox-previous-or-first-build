@@ -37,10 +37,10 @@ This is a tested feature build, not a finished PDF editor. It does not add
 passwords, OCR scans, compress PDFs, edit existing text, apply true redactions,
 fill forms, create signatures, or add annotations/watermarks. Those operations
 are intentionally absent rather than represented by unsafe substitutes.
-Generated files currently go to the app documents folder; user-selected
-save/share dialogs are not implemented. See [LIBRARIES.md](LIBRARIES.md) for
-what can and cannot be added safely, and [PROGRESS.md](PROGRESS.md) for test
-and build status.
+Generated files are initially stored in the app documents folder; use
+**Save a copy** on a completed result to choose a destination on your device.
+See [LIBRARIES.md](LIBRARIES.md) for what can and cannot be added safely, and
+[PROGRESS.md](PROGRESS.md) for test and build status.
 
 ## Run and check the project
 

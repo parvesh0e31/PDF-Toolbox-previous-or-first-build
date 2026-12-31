@@ -7,6 +7,7 @@ import 'package:pdfrx/pdfrx.dart';
 
 import '../../core/pdf_image_export_service.dart';
 import '../../l10n/app_localizations.dart';
+import '../shared/save_output_button.dart';
 import '../viewer/pdf_viewer_page.dart';
 
 class PdfToImagesPage extends StatefulWidget {
@@ -215,10 +216,16 @@ class _PdfToImagesPageState extends State<PdfToImagesPage> {
                   child: ListTile(
                     leading: const Icon(Icons.image_outlined),
                     title: Text(output.uri.pathSegments.last),
-                    subtitle: Text(
-                      output.path,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          output.path,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        SaveOutputButton(file: output),
+                      ],
                     ),
                     trailing: IconButton(
                       tooltip: strings.preview,

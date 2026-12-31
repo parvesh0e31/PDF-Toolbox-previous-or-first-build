@@ -723,6 +723,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select at least one page to split.'**
   String get choosePagesToSplit;
+
+  /// No description provided for @saveCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy'**
+  String get saveCopy;
+
+  /// No description provided for @savingCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get savingCopy;
+
+  /// No description provided for @outputSavedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved copy to {path}'**
+  String outputSavedTo(String path);
+
+  /// No description provided for @outputSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save a copy:'**
+  String get outputSaveError;
+
+  /// No description provided for @outputAlreadyAtLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is already at that location.'**
+  String get outputAlreadyAtLocation;
 }
 
 class _AppLocalizationsDelegate

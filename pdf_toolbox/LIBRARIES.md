@@ -23,12 +23,13 @@ mean this app has implemented or tested it yet.
 | Edit document properties | `pdfrx` metadata API needs verification | MIT + PDFium notices | Not yet established | Reading properties is not proof that metadata can be safely rewritten. Omit pending API and preservation tests. |
 | Existing-text replacement (Beta) | No verified cross-platform content-editing API selected | — | — | Replacing text may require rebuilding glyphs, fonts, and layout; scanned PDFs have no text layer. Keep out unless fidelity can be honestly guaranteed. |
 | True redaction (Beta) | No verified cross-platform secure-redaction API selected | — | — | A black rectangle is not redaction. Must remove underlying content and verify extraction/search cannot recover it. Do not ship an appearance-only substitute. |
-| Native file picking | `file_picker` 13.6.3 | MIT | Yes / Yes / Yes / Yes | File access behavior differs by OS; use user-selected files and avoid broad filesystem permissions. |
+| Native file picking and save dialogs | `file_picker` 13.6.3 + `file_selector` 1.1.0 | MIT + Apache-2.0/BSD-3-Clause | Yes / Yes / Yes / Yes | Opening and saving use OS dialogs; saving completed outputs copies from the app documents folder. macOS sandbox uses selected-file read/write entitlement. Dialog behavior still needs real-device testing. |
 | Create/inspect images, EXIF orientation | `image` 4.15.1 | MIT | Yes / Yes / Yes / Yes | Pure Dart; docs cover EXIF metadata and orientation handling. Large images must be processed off the UI isolate. |
 
 ## License and native-binary notes
 
 - `pdfrx` and `file_picker`: MIT.
+- `file_selector`: Apache-2.0 and BSD-3-Clause.
 - `image`: MIT.
 - `pdf`: Apache License 2.0.
 - Flutter's `camera`: BSD 3-Clause; it is not selected for desktop targets.
@@ -54,6 +55,7 @@ mean this app has implemented or tested it yet.
 - [pdfrx changelog](https://pub.dev/packages/pdfrx/changelog)
 - [Dart `pdf` package](https://pub.dev/packages/pdf)
 - [`file_picker` package](https://pub.dev/packages/file_picker)
+- [`file_selector` package](https://pub.dev/packages/file_selector)
 - [`image` package](https://pub.dev/packages/image)
 - [`camera` package](https://pub.dev/packages/camera)
 - [Flutter Tesseract fork status/platform listing](https://pub.dev/packages/flutter_tesseract_ocr)
