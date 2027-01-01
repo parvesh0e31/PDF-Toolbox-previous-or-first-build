@@ -1,5 +1,7 @@
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,6 +25,24 @@ class _SaveOutputButtonState extends State<SaveOutputButton> {
     final strings = AppLocalizations.of(context)!;
     setState(() => _isSaving = true);
     try {
+      if (Platform.isAndroid) {
+        if (!FilePicker.supportsSaveFileFromStream) {
+          throw UnsupportedError(
+            'Streaming file saves are not available on this Android device.',
+          );
+        }
+        final fileName = widget.file.uri.pathSegments.last;
+        final location = await FilePicker.saveFileFromStream(
+          fileName: fileName,
+          mimeType: _mimeTypeFor(widget.file),
+          dialogTitle: strings.saveCopy,
+          data: widget.file.openRead().map(Uint8List.fromList),
+        );
+        if (location == null) return;
+        _showMessage(strings.outputSavedTo(fileName));
+        return;
+      }
+
       final location = await getSaveLocation(
         suggestedName: widget.file.uri.pathSegments.last,
       );
@@ -43,6 +63,17 @@ class _SaveOutputButtonState extends State<SaveOutputButton> {
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
+  }
+
+  String _mimeTypeFor(File file) {
+    final path = file.path.toLowerCase();
+    if (path.endsWith('.pdf')) return 'application/pdf';
+    if (path.endsWith('.png')) return 'image/png';
+    if (path.endsWith('.jpg') || path.endsWith('.jpeg')) {
+      return 'image/jpeg';
+    }
+    if (path.endsWith('.txt')) return 'text/plain';
+    return 'application/octet-stream';
   }
 
   void _showMessage(String message) {
