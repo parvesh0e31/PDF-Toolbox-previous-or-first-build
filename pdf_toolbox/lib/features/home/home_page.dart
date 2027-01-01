@@ -7,6 +7,7 @@ import '../../data/recent_files_store.dart';
 import '../../l10n/app_localizations.dart';
 import '../convert/images_to_pdf_page.dart';
 import '../convert/pdf_to_images_page.dart';
+import '../edit/pdf_edit_tool_page.dart';
 import '../extract/pdf_extract_page.dart';
 import '../merge/merge_page.dart';
 import '../pages/page_organizer_page.dart';
@@ -131,6 +132,9 @@ class _HomePageState extends State<HomePage> {
         : _buildHome(strings);
 
     return Scaffold(
+      appBar: AppBar(
+        title: Text(_destination == 1 ? strings.recent : strings.appTitle),
+      ),
       body: SafeArea(
         child: Row(
           children: [
@@ -181,57 +185,33 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildHome(AppLocalizations strings) {
     final query = _searchController.text.trim().toLowerCase();
-    final showMerge =
-        query.isEmpty ||
-        strings.mergePdfs.toLowerCase().contains(query) ||
-        strings.organize.toLowerCase().contains(query);
-    final showSplit =
-        query.isEmpty ||
-        strings.splitPdfs.toLowerCase().contains(query) ||
-        strings.organize.toLowerCase().contains(query);
-    final showPageOrganizer =
-        query.isEmpty ||
-        strings.managePages.toLowerCase().contains(query) ||
-        strings.organize.toLowerCase().contains(query);
-    final showPdfToImages =
-        query.isEmpty ||
-        strings.pdfToImages.toLowerCase().contains(query) ||
-        strings.convert.toLowerCase().contains(query);
-    final showImagesToPdf =
-        query.isEmpty ||
-        strings.imagesToPdf.toLowerCase().contains(query) ||
-        strings.convert.toLowerCase().contains(query);
-    final showExtract =
-        query.isEmpty ||
-        strings.extractContent.toLowerCase().contains(query) ||
-        strings.edit.toLowerCase().contains(query);
-    final showPasswordProtection =
-        query.isEmpty ||
-        strings.addPassword.toLowerCase().contains(query) ||
-        strings.secure.toLowerCase().contains(query);
-    final showPasswordRemoval =
-        query.isEmpty ||
-        strings.removePassword.toLowerCase().contains(query) ||
-        strings.secure.toLowerCase().contains(query);
-    final hasMatchingTool =
-        showMerge ||
-        showSplit ||
-        showPageOrganizer ||
-        showPdfToImages ||
-        showImagesToPdf ||
-        showExtract ||
-        showPasswordProtection ||
-        showPasswordRemoval;
+    final groups = _toolGroups(strings)
+        .map((group) {
+          final matchesCategory = query.isEmpty || group.title
+              .toLowerCase()
+              .contains(query);
+          return _ToolGroup(
+            group.title,
+            group.tools
+                .where(
+                  (tool) =>
+                      query.isEmpty ||
+                      matchesCategory ||
+                      tool.title.toLowerCase().contains(query) ||
+                      tool.description.toLowerCase().contains(query),
+                )
+                .toList(),
+          );
+        })
+        .where((group) => group.tools.isNotEmpty)
+        .toList();
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1050),
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            Text(
-              strings.appTitle,
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
+            Text(strings.homeDescription),
             const SizedBox(height: 20),
             TextField(
               controller: _searchController,
@@ -240,177 +220,203 @@ class _HomePageState extends State<HomePage> {
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),
                 hintText: strings.searchTools,
-                border: const OutlineInputBorder(),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                suffixIcon: query.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: strings.clearSearch,
+                        onPressed: () {
+                          _searchController.clear();
+                          setState(() {});
+                        },
+                        icon: const Icon(Icons.close),
+                      ),
               ),
             ),
             const SizedBox(height: 16),
-            SizedBox(
-              height: 64,
-              child: FilledButton.icon(
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: FilledButton.tonalIcon(
                 onPressed: _openPdf,
                 icon: const Icon(Icons.picture_as_pdf_outlined),
                 label: Text(strings.openPdf),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(60),
+                  shape: const RoundedRectangleBorder(),
+                ),
               ),
             ),
-            const SizedBox(height: 28),
-            Text(
-              strings.organize,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 12),
-            if (showMerge)
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  minVerticalPadding: 20,
-                  leading: const CircleAvatar(child: Icon(Icons.call_merge)),
-                  title: Text(strings.mergePdfs),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => const MergePage()),
-                  ),
-                ),
-              )
-            else if (!hasMatchingTool)
+            if (groups.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 20),
                 child: Text(strings.emptySearch),
-              )
-            else
-              const SizedBox.shrink(),
-            if (showSplit)
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  minVerticalPadding: 20,
-                  leading: const CircleAvatar(child: Icon(Icons.call_split)),
-                  title: Text(strings.splitPdfs),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => const SplitPage()),
-                  ),
-                ),
               ),
-            if (showPageOrganizer)
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  minVerticalPadding: 20,
-                  leading: const CircleAvatar(
-                    child: Icon(Icons.view_agenda_outlined),
-                  ),
-                  title: Text(strings.managePages),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const PageOrganizerPage(),
-                    ),
-                  ),
-                ),
-              ),
-            if (showPdfToImages || showImagesToPdf) ...[
-              const SizedBox(height: 24),
-              Text(
-                strings.convert,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 12),
-              if (showPdfToImages)
-                Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: ListTile(
-                    minVerticalPadding: 20,
-                    leading: const CircleAvatar(
-                      child: Icon(Icons.image_outlined),
-                    ),
-                    title: Text(strings.pdfToImages),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const PdfToImagesPage(),
-                      ),
-                    ),
-                  ),
-                ),
-              if (showImagesToPdf)
-                Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: ListTile(
-                    minVerticalPadding: 20,
-                    leading: const CircleAvatar(
-                      child: Icon(Icons.picture_as_pdf_outlined),
-                    ),
-                    title: Text(strings.imagesToPdf),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const ImagesToPdfPage(),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-            if (showExtract)
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  minVerticalPadding: 20,
-                  leading: const CircleAvatar(
-                    child: Icon(Icons.file_download_outlined),
-                  ),
-                  title: Text(strings.extractContent),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const PdfExtractPage(),
-                    ),
-                  ),
-                ),
-              ),
-            if (showPasswordProtection || showPasswordRemoval) ...[
-              const SizedBox(height: 24),
-              Text(
-                strings.secure,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 12),
-              if (showPasswordProtection)
-                Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: ListTile(
-                    minVerticalPadding: 20,
-                    leading: const CircleAvatar(
-                      child: Icon(Icons.lock_outline),
-                    ),
-                    title: Text(strings.addPassword),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const AddPasswordPage(),
-                      ),
-                    ),
-                  ),
-                ),
-              if (showPasswordRemoval)
-                Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: ListTile(
-                    minVerticalPadding: 20,
-                    leading: const CircleAvatar(
-                      child: Icon(Icons.lock_open_outlined),
-                    ),
-                    title: Text(strings.removePassword),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const RemovePasswordPage(),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+            for (final group in groups) _buildToolGroup(group),
           ],
         ),
+      ),
+    );
+  }
+
+  List<_ToolGroup> _toolGroups(AppLocalizations strings) => [
+    _ToolGroup(strings.organize, [
+      _ToolItem(
+        strings.mergePdfs,
+        strings.mergeDescription,
+        Icons.call_merge,
+        () => const MergePage(),
+      ),
+      _ToolItem(
+        strings.splitPdfs,
+        strings.splitDescription,
+        Icons.call_split,
+        () => const SplitPage(),
+      ),
+      _ToolItem(
+        strings.managePages,
+        strings.managePagesDescription,
+        Icons.view_agenda_outlined,
+        () => const PageOrganizerPage(),
+      ),
+    ]),
+    _ToolGroup(strings.convert, [
+      _ToolItem(
+        strings.pdfToImages,
+        strings.pdfToImagesDescription,
+        Icons.image_outlined,
+        () => const PdfToImagesPage(),
+      ),
+      _ToolItem(
+        strings.imagesToPdf,
+        strings.imagesToPdfDescription,
+        Icons.picture_as_pdf_outlined,
+        () => const ImagesToPdfPage(),
+      ),
+    ]),
+    _ToolGroup(strings.edit, [
+      _ToolItem(
+        strings.extractContent,
+        strings.extractDescription,
+        Icons.file_download_outlined,
+        () => const PdfExtractPage(),
+      ),
+      _ToolItem(
+        strings.compressPdf,
+        strings.compressDescription,
+        Icons.compress,
+        () => const PdfEditToolPage(tool: PdfEditTool.compress),
+      ),
+      _ToolItem(
+        strings.addWatermark,
+        strings.watermarkDescription,
+        Icons.branding_watermark_outlined,
+        () => const PdfEditToolPage(tool: PdfEditTool.watermark),
+      ),
+      _ToolItem(
+        strings.editMetadata,
+        strings.metadataDescription,
+        Icons.description_outlined,
+        () => const PdfEditToolPage(tool: PdfEditTool.metadata),
+      ),
+    ]),
+    _ToolGroup(strings.secure, [
+      _ToolItem(
+        strings.addPassword,
+        strings.addPasswordDescription,
+        Icons.lock_outline,
+        () => const AddPasswordPage(),
+      ),
+      _ToolItem(
+        strings.removePassword,
+        strings.removePasswordDescription,
+        Icons.lock_open_outlined,
+        () => const RemovePasswordPage(),
+      ),
+    ]),
+  ];
+
+  Widget _buildToolGroup(_ToolGroup group) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 28),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(group.title, style: theme.textTheme.titleLarge),
+          const SizedBox(height: 12),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final columns = constraints.maxWidth >= 900
+                  ? 3
+                  : constraints.maxWidth >= 560
+                  ? 2
+                  : 1;
+              final width =
+                  (constraints.maxWidth - (columns - 1) * 12) / columns;
+              return Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  for (final tool in group.tools)
+                    SizedBox(
+                      width: width,
+                      child: Card(
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => tool.page(),
+                            ),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 44,
+                                  height: 44,
+                                  decoration: BoxDecoration(
+                                    color: theme.colorScheme.primaryContainer,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Icon(
+                                    tool.icon,
+                                    color: theme.colorScheme.onPrimaryContainer,
+                                  ),
+                                ),
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        tool.title,
+                                        style: theme.textTheme.titleMedium,
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        tool.description,
+                                        style: theme.textTheme.bodySmall,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                const Icon(Icons.chevron_right),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+        ],
       ),
     );
   }
@@ -418,9 +424,19 @@ class _HomePageState extends State<HomePage> {
   Widget _buildRecent(AppLocalizations strings) {
     if (_recentFiles.isEmpty) {
       return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(strings.noRecentFiles),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.history, size: 48),
+            const SizedBox(height: 12),
+            Text(strings.noRecentFiles),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _openPdf,
+              icon: const Icon(Icons.picture_as_pdf_outlined),
+              label: Text(strings.openPdf),
+            ),
+          ],
         ),
       );
     }
@@ -443,4 +459,20 @@ class _HomePageState extends State<HomePage> {
       ],
     );
   }
+}
+
+class _ToolGroup {
+  const _ToolGroup(this.title, this.tools);
+
+  final String title;
+  final List<_ToolItem> tools;
+}
+
+class _ToolItem {
+  const _ToolItem(this.title, this.description, this.icon, this.page);
+
+  final String title;
+  final String description;
+  final IconData icon;
+  final Widget Function() page;
 }

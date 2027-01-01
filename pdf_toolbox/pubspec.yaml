@@ -1,7 +1,7 @@
 name: pdf_toolbox
 description: Offline PDF tools for Android, Windows, macOS, and Linux.
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: '>=3.14.0 <4.0.0'
@@ -20,6 +20,12 @@ dependencies:
   pdf_manipulator: ^6.0.9
   pdfrx: ^3.9.1
   shared_preferences: ^2.5.5
+
+hooks:
+  user_defines:
+    pdf_manipulator:
+      keep: [render]
+      build: size
 
 dev_dependencies:
   flutter_lints: ^6.0.0

@@ -807,6 +807,41 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The file is already at that location.'**
   String get outputAlreadyAtLocation;
+
+  String get clearSearch;
+  String get homeDescription;
+  String get mergeDescription;
+  String get splitDescription;
+  String get managePagesDescription;
+  String get pdfToImagesDescription;
+  String get imagesToPdfDescription;
+  String get extractDescription;
+  String get addPasswordDescription;
+  String get removePasswordDescription;
+  String get compressPdf;
+  String get compressDescription;
+  String get addWatermark;
+  String get watermarkDescription;
+  String get editMetadata;
+  String get metadataDescription;
+  String get compressionPreset;
+  String get compressionLossless;
+  String get compressionEbook;
+  String get compressionScreen;
+  String get compressionPrint;
+  String get compressionHelp;
+  String get watermarkText;
+  String watermarkOpacity(String opacity);
+  String get watermarkHelp;
+  String get watermarkTextRequired;
+  String get metadataTitle;
+  String get metadataAuthor;
+  String get metadataSubject;
+  String get metadataKeywords;
+  String get metadataHelp;
+  String get processingPdf;
+  String get pdfEditError;
+  String get pdfOutputInAppFolder;
 }
 
 class _AppLocalizationsDelegate

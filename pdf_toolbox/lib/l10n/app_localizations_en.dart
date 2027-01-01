@@ -389,4 +389,119 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get outputAlreadyAtLocation => 'The file is already at that location.';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get homeDescription =>
+      'Private, practical PDF tools for your everyday documents.';
+
+  @override
+  String get mergeDescription => 'Combine several documents into one PDF.';
+
+  @override
+  String get splitDescription =>
+      'Save page ranges or individual pages as new PDFs.';
+
+  @override
+  String get managePagesDescription =>
+      'Reorder, rotate, remove, or extract pages.';
+
+  @override
+  String get pdfToImagesDescription => 'Export PDF pages as image files.';
+
+  @override
+  String get imagesToPdfDescription => 'Create a PDF from selected images.';
+
+  @override
+  String get extractDescription =>
+      'Save selectable text or embedded images.';
+
+  @override
+  String get addPasswordDescription =>
+      'Protect a copy with AES-256 encryption.';
+
+  @override
+  String get removePasswordDescription =>
+      'Create an unprotected copy with the correct password.';
+
+  @override
+  String get compressPdf => 'Compress PDF';
+
+  @override
+  String get compressDescription =>
+      'Reduce file size with a lossless option and image presets.';
+
+  @override
+  String get addWatermark => 'Add text watermark';
+
+  @override
+  String get watermarkDescription =>
+      'Stamp readable text across every page.';
+
+  @override
+  String get editMetadata => 'Edit PDF details';
+
+  @override
+  String get metadataDescription =>
+      'Update the title, author, subject, and keywords.';
+
+  @override
+  String get compressionPreset => 'Compression profile';
+
+  @override
+  String get compressionLossless => 'Lossless (preserve image quality)';
+
+  @override
+  String get compressionEbook => 'eBook (smaller images)';
+
+  @override
+  String get compressionScreen => 'Screen (smallest images)';
+
+  @override
+  String get compressionPrint => 'Print (higher image quality)';
+
+  @override
+  String get compressionHelp =>
+      'Lossless is selected by default. Other profiles may reduce image quality to shrink the PDF. The original file is never changed.';
+
+  @override
+  String get watermarkText => 'Watermark text';
+
+  @override
+  String watermarkOpacity(String opacity) => 'Opacity: $opacity';
+
+  @override
+  String get watermarkHelp =>
+      'The text is added to every page in the saved copy. It does not remove or redact the original page content.';
+
+  @override
+  String get watermarkTextRequired => 'Enter text to add as a watermark.';
+
+  @override
+  String get metadataTitle => 'Title';
+
+  @override
+  String get metadataAuthor => 'Author';
+
+  @override
+  String get metadataSubject => 'Subject';
+
+  @override
+  String get metadataKeywords => 'Keywords';
+
+  @override
+  String get metadataHelp =>
+      'Empty fields are removed from the saved copy. Other existing document details are preserved.';
+
+  @override
+  String get processingPdf => 'Processing PDF...';
+
+  @override
+  String get pdfEditError => 'Could not process this PDF:';
+
+  @override
+  String get pdfOutputInAppFolder =>
+      'A new copy is saved in the app\'s documents folder.';
 }

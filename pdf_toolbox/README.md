@@ -18,6 +18,12 @@ accounts, uploads, ads, or tracking.
   page ranges, or groups of N pages.
 - Organize pages from thumbnails: reorder, rotate, delete, or extract selected
   pages into a separate PDF.
+- Compress PDFs with a lossless default, plus optional eBook, screen, and print
+  image profiles. The lossy profiles may reduce image quality.
+- Add a text watermark to every page in a new copy, with adjustable opacity.
+  This is a visible overlay, not secure redaction or removal of page content.
+- Edit PDF title, author, subject, and keywords while keeping the source file
+  unchanged.
 - Export every PDF page as PNG or JPEG at 72, 150, or 300 DPI.
 - Convert an ordered list of images into a multi-page PDF, with A4, Letter, or
   image-sized pages and adjustable margins. Photo orientation is corrected and
@@ -37,10 +43,10 @@ accounts, uploads, ads, or tracking.
 - Merged output is saved in the platform's application documents folder. The
   app shows its location and offers an Open action.
 
-This is a tested feature build, not a finished PDF editor. It does not add
-OCR scans, compress PDFs, edit existing text, apply true redactions,
-fill forms, create signatures, or add annotations/watermarks. Those operations
-are intentionally absent rather than represented by unsafe substitutes.
+This is a feature build, not a full PDF editor. It does not add OCR scans,
+replace existing page text, apply true redactions, fill forms, or create
+signatures. Those operations are intentionally absent rather than represented
+by unsafe substitutes.
 Generated files are initially stored in the app documents folder; use
 **Save a copy** on a completed result to choose a destination on your device.
 See [LIBRARIES.md](LIBRARIES.md) for what can and cannot be added safely, and

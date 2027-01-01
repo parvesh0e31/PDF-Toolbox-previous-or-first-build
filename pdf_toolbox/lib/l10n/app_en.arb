@@ -4,6 +4,8 @@
   "home": "Home",
   "recent": "Recent",
   "searchTools": "Search tools",
+  "clearSearch": "Clear search",
+  "homeDescription": "Private, practical PDF tools for your everyday documents.",
   "openPdf": "Open PDF",
   "organize": "Organize",
   "mergePdfs": "Merge PDFs",
@@ -173,5 +175,44 @@
     }
   },
   "outputSaveError": "Could not save a copy:",
-  "outputAlreadyAtLocation": "The file is already at that location."
+  "outputAlreadyAtLocation": "The file is already at that location.",
+  "mergeDescription": "Combine several documents into one PDF.",
+  "splitDescription": "Save page ranges or individual pages as new PDFs.",
+  "managePagesDescription": "Reorder, rotate, remove, or extract pages.",
+  "pdfToImagesDescription": "Export PDF pages as image files.",
+  "imagesToPdfDescription": "Create a PDF from selected images.",
+  "extractDescription": "Save selectable text or embedded images.",
+  "addPasswordDescription": "Protect a copy with AES-256 encryption.",
+  "removePasswordDescription": "Create an unprotected copy with the correct password.",
+  "compressPdf": "Compress PDF",
+  "compressDescription": "Reduce file size with a lossless option and image presets.",
+  "addWatermark": "Add text watermark",
+  "watermarkDescription": "Stamp readable text across every page.",
+  "editMetadata": "Edit PDF details",
+  "metadataDescription": "Update the title, author, subject, and keywords.",
+  "compressionPreset": "Compression profile",
+  "compressionLossless": "Lossless (preserve image quality)",
+  "compressionEbook": "eBook (smaller images)",
+  "compressionScreen": "Screen (smallest images)",
+  "compressionPrint": "Print (higher image quality)",
+  "compressionHelp": "Lossless is selected by default. Other profiles may reduce image quality to shrink the PDF. The original file is never changed.",
+  "watermarkText": "Watermark text",
+  "watermarkOpacity": "Opacity: {opacity}",
+  "@watermarkOpacity": {
+    "placeholders": {
+      "opacity": {
+        "type": "String"
+      }
+    }
+  },
+  "watermarkHelp": "The text is added to every page in the saved copy. It does not remove or redact the original page content.",
+  "watermarkTextRequired": "Enter text to add as a watermark.",
+  "metadataTitle": "Title",
+  "metadataAuthor": "Author",
+  "metadataSubject": "Subject",
+  "metadataKeywords": "Keywords",
+  "metadataHelp": "Empty fields are removed from the saved copy. Other existing document details are preserved.",
+  "processingPdf": "Processing PDF...",
+  "pdfEditError": "Could not process this PDF:",
+  "pdfOutputInAppFolder": "A new copy is saved in the app's documents folder."
 }

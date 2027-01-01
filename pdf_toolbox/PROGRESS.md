@@ -37,6 +37,19 @@ Last updated: 2027-01-01
 - Added AES-256 PDF password protection with a required opening password,
   optional password for an already-protected source, a random ephemeral owner
   password, validated copy output, and password prompting in the viewer.
+- Added lossless-first PDF compression with optional eBook, screen, and print
+  image profiles. Each profile writes a separate PDF and validates its pages.
+- Added text watermarks with adjustable opacity and validated-copy output.
+  Watermarks are explicitly not presented as secure redaction.
+- Added editing for PDF title, author, subject, and keywords, preserving other
+  document metadata and validating the output before keeping it.
+- Reworked the home screen into responsive, descriptive tool cards, fixed
+  search so it only shows matching categories, and improved the empty recent
+  files state.
+- Added focused service and home-screen widget tests for these features.
+- Configured the PDF engine to build only the required rendering capability
+  with size-focused optimization, and added Rust toolchain setup to every CI
+  job that compiles the engine.
 - Enabled sandboxed macOS builds to read files explicitly selected by the
   user and save copies to a user-selected location, for both debug/profile
   and release builds.
@@ -95,5 +108,5 @@ Last updated: 2027-01-01
   notices before publishing signed releases.
 - Decide which advanced operations are actually required. Safe, tested
   implementations are not currently selected for OCR, true redaction,
-  existing-text replacement, signatures, forms, or ordinary image-aware PDF
-  compression; the app intentionally has no misleading controls for them.
+  existing-text replacement, signatures, or interactive form filling; the app
+  intentionally has no misleading controls for them.
