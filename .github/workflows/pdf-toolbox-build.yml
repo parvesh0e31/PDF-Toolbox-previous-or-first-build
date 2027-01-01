@@ -124,3 +124,28 @@ jobs:
           name: pdf-toolbox-linux
           path: pdf-toolbox-linux.tar.gz
           if-no-files-found: error
+
+  linux-arm64:
+    needs: checks
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Build Linux ARM64 app
+        working-directory: pdf_toolbox
+        run: |
+          flutter pub get
+          flutter build linux --release
+          tar -czf ../pdf-toolbox-linux-aarch64.tar.gz -C build/linux/arm64/release/bundle .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-toolbox-linux-aarch64
+          path: pdf-toolbox-linux-aarch64.tar.gz
+          if-no-files-found: error

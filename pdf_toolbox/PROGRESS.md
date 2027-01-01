@@ -53,6 +53,9 @@ Last updated: 2026-12-29
   Android, Windows, and Linux; its macOS job was cancelled. Those results do
   not cover the newer local commits. Its artifacts are app bundles, not final
   installers.
+- Added a native Linux ARM64 GitHub Actions build and downloadable bundle for
+  aarch64 distributions, including Kali Linux. Its first build must complete
+  in CI before the artifact is confirmed.
 
 ## Tested
 

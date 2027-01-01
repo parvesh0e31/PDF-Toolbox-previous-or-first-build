@@ -79,8 +79,10 @@ After the branch is pushed, open the repository's
 and choose a successful **PDF Toolbox platform builds** run to download its
 artifacts. Android produces an APK for direct testing and an AAB for a Play
 Store upload workflow (the AAB is not installed directly). Windows, macOS, and
-Linux artifacts are bundles, not native installers. The workflow does not
-produce a Windows installer, macOS DMG, Linux AppImage, or Debian package.
+Linux x64 and Linux ARM64 artifacts are bundles, not native installers. The
+Linux ARM64 bundle is intended for aarch64 distributions such as Kali Linux.
+The workflow does not produce a Windows installer, macOS DMG, Linux AppImage,
+or Debian package.
 Builds are not signed releases, and signing keys are not included.
 
 - **Windows:** extract the ZIP and run `pdf_toolbox.exe`.
@@ -88,6 +90,9 @@ Builds are not signed releases, and signing keys are not included.
   blocked by macOS security settings.
 - **Linux:** extract the archive and run `pdf_toolbox` from its bundle folder;
   required system libraries must be installed.
+- **Kali Linux ARM64/aarch64:** download `pdf-toolbox-linux-aarch64`, extract
+  the archive, and run `pdf_toolbox` from the bundle folder. The OS must
+  provide glibc 2.31 or newer and the GTK 3 runtime libraries.
 
 Local build commands, once the matching platform tools are installed:
 
