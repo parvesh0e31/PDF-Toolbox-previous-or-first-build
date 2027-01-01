@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-29
+Last updated: 2027-01-01
 
 ## Done
 
@@ -42,20 +42,20 @@ Last updated: 2026-12-29
   and release builds.
 - Added a native save-location action for generated PDFs, images, and extracted
   text so users can copy completed results out of the app's private documents
-  folder.
+  folder. Android uses `file_picker`'s Storage Access Framework save stream;
+  desktop uses the native `file_selector` save dialog.
 - Added a tested copy helper that preserves output extensions and handles
   selecting the original location without duplicating the file.
 - Installed Flutter source tag 3.50.1 and verified Dart 3.14.0.
 - Generated Android, Windows, macOS, and Linux project scaffolding.
 - Resolved app dependencies, including `pdfrx` 3.9.1 and `material_ui` 1.14.0.
-- Added GitHub Actions jobs for analysis/tests and per-platform builds. The
-  latest checked run for the previously pushed commit passed analysis/tests,
-  Android, Windows, and Linux; its macOS job was cancelled. Those results do
-  not cover the newer local commits. Its artifacts are app bundles, not final
-  installers.
-- Added a native Linux ARM64 GitHub Actions build and downloadable bundle for
-  aarch64 distributions, including Kali Linux. Its first build must complete
-  in CI before the artifact is confirmed.
+- Added GitHub Actions builds for analysis/tests, Android APKs split by ABI,
+  Android Play Store AAB, Windows, macOS, Linux x64, and Linux ARM64/aarch64.
+- Added an ARM64 Linux bundle for Kali and other aarch64 distributions.
+- Verified all CI jobs passed on commit `90cb2a8` in run
+  [53126968796](https://github.com/parvesh0e31/PDF-Toolbox-previous-or-first-build/actions/runs/53126968796).
+- The Android ARM64 APK artifact is about 24.86 MiB; the separate Play Store
+  AAB is about 136 MiB and is not for direct installation.
 
 ## Tested
 
@@ -66,7 +66,7 @@ Last updated: 2026-12-29
   generated files. Password removal also passed tests for AES-256 user and
   owner passwords, wrong-password rejection, cleanup, and source preservation.
   Output-copy tests cover extension preservation, creating the selected copy,
-  and selecting the source location. The   suite reports 40 passing tests.
+  and selecting the source location. The suite reports 40 passing tests.
 - Password-protection tests cover AES-256 encryption, correct-password
   opening, wrong-password rejection, source preservation, no-overwrite
   behavior, and temporary-file cleanup.
@@ -76,26 +76,24 @@ Last updated: 2026-12-29
 
 ## Not tested
 
-- App launch and interactive UI on a real device.
-- Not yet tested the native save-location dialog on real devices/desktop
-  builds. The entitlement property lists validate, but the currently
-  downloaded app predates these file access changes.
-- Current-revision Android, Windows, macOS, and Linux application builds. An
-  older pushed revision passed Android, Windows, and Linux CI builds, but its
-  macOS job was cancelled. This host lacks the Android SDK and full Xcode;
-  Windows/Linux need their matching operating systems.
+- App launch and interactive UI on the user's actual devices.
+- Android Storage Access Framework save flow and desktop save dialogs through
+  real user interaction; CI confirms the code builds, not the device UX.
 - Large files, cross-platform PDF fidelity, accessibility,
-  search and bookmark behavior against real user documents, and UI interaction
-  on real devices.
-- Requested installer formats, signing, complete license notices, and
-  distribution readiness.
+  search and bookmark behavior against real user documents.
+- Store/distribution signing with the user's release keys and full third-party
+  notices for the exact packaged native binaries. Current downloads are
+  unsigned release distributions (Android APKs use the debug signing key).
+- Installer formats such as a Windows installer, macOS DMG, Linux AppImage, or
+  Debian package; current desktop downloads are bundles.
 
-## Next
+## Remaining before wider distribution
 
-1. Push the newer local commits, then inspect Actions for the current-revision
-   builds and resolve any failures.
-2. Add user-selected output saving/sharing and package the requested
-   installers.
-3. Implement any remaining feasible operations without adding fake controls.
-4. Prepare signing instructions and complete dependency notices before
-   claiming release readiness.
+- Install the latest Android ARM64 APK on a real device and verify saving to a
+  user-selected location.
+- Add the appropriate release signing keys and generate complete dependency
+  notices before publishing signed releases.
+- Decide which advanced operations are actually required. Safe, tested
+  implementations are not currently selected for OCR, true redaction,
+  existing-text replacement, signatures, forms, or ordinary image-aware PDF
+  compression; the app intentionally has no misleading controls for them.

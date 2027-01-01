@@ -88,6 +88,9 @@ as Kali Linux.
 The workflow does not produce a Windows installer, macOS DMG, Linux AppImage,
 or Debian package.
 Builds are not signed releases, and signing keys are not included.
+Android release artifacts currently use the development/debug signing key. The
+APK can be installed for testing, but the AAB must be rebuilt with your private
+Play Store release key before it can be published.
 
 - **Windows:** extract the ZIP and run `pdf_toolbox.exe`.
 - **Android:** extract the selected ABI artifact and install its APK. Choose
