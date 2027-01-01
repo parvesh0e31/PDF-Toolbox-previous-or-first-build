@@ -317,6 +317,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get secure => 'Secure';
 
   @override
+  String get addPassword => 'Add PDF password';
+
+  @override
+  String get protectingPdf => 'Adding password...';
+
+  @override
+  String get passwordProtectionHelp =>
+      'Create an AES-256 encrypted copy of your PDF. The original is not changed, and passwords are not saved.';
+
+  @override
+  String get newPassword => 'New password (at least 8 characters)';
+
+  @override
+  String get confirmNewPassword => 'Confirm new password';
+
+  @override
+  String get existingPasswordOptional => 'Existing PDF password (if needed)';
+
+  @override
+  String get passwordMinimumLength =>
+      'Use a password at least 8 characters long.';
+
+  @override
+  String get passwordsDoNotMatch => 'The passwords do not match.';
+
+  @override
+  String get passwordProtectionError => 'Could not add PDF password:';
+
+  @override
   String get removePassword => 'Remove PDF password';
 
   @override

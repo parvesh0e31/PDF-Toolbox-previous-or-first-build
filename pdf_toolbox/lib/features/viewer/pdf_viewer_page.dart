@@ -143,6 +143,41 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
     );
   }
 
+  Future<String?> _requestPassword() async {
+    final strings = AppLocalizations.of(context)!;
+    final controller = TextEditingController();
+    try {
+      return await showDialog<String>(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => AlertDialog(
+          title: Text(strings.pdfPasswordRequired),
+          content: TextField(
+            controller: controller,
+            autofocus: true,
+            obscureText: true,
+            keyboardType: TextInputType.visiblePassword,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (value) => Navigator.of(context).pop(value),
+            decoration: InputDecoration(labelText: strings.password),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(strings.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(controller.text),
+              child: Text(strings.continueAction),
+            ),
+          ],
+        ),
+      );
+    } finally {
+      controller.dispose();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
@@ -237,6 +272,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
           Expanded(
             child: PdfViewer.file(
               widget.file.path,
+              passwordProvider: _requestPassword,
               controller: _controller,
               params: PdfViewerParams(
                 pagePaintCallbacks: [_textSearcher.pageTextMatchPaintCallback],

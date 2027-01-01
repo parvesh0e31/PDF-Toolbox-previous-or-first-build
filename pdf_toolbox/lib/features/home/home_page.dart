@@ -10,6 +10,7 @@ import '../convert/pdf_to_images_page.dart';
 import '../extract/pdf_extract_page.dart';
 import '../merge/merge_page.dart';
 import '../pages/page_organizer_page.dart';
+import '../secure/add_password_page.dart';
 import '../secure/remove_password_page.dart';
 import '../split/split_page.dart';
 import '../viewer/pdf_viewer_page.dart';
@@ -204,6 +205,10 @@ class _HomePageState extends State<HomePage> {
         query.isEmpty ||
         strings.extractContent.toLowerCase().contains(query) ||
         strings.edit.toLowerCase().contains(query);
+    final showPasswordProtection =
+        query.isEmpty ||
+        strings.addPassword.toLowerCase().contains(query) ||
+        strings.secure.toLowerCase().contains(query);
     final showPasswordRemoval =
         query.isEmpty ||
         strings.removePassword.toLowerCase().contains(query) ||
@@ -215,6 +220,7 @@ class _HomePageState extends State<HomePage> {
         showPdfToImages ||
         showImagesToPdf ||
         showExtract ||
+        showPasswordProtection ||
         showPasswordRemoval;
     return Center(
       child: ConstrainedBox(
@@ -361,29 +367,47 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
               ),
-            if (showPasswordRemoval) ...[
+            if (showPasswordProtection || showPasswordRemoval) ...[
               const SizedBox(height: 24),
               Text(
                 strings.secure,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 12),
-              Card(
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  minVerticalPadding: 20,
-                  leading: const CircleAvatar(
-                    child: Icon(Icons.lock_open_outlined),
-                  ),
-                  title: Text(strings.removePassword),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const RemovePasswordPage(),
+              if (showPasswordProtection)
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    minVerticalPadding: 20,
+                    leading: const CircleAvatar(
+                      child: Icon(Icons.lock_outline),
+                    ),
+                    title: Text(strings.addPassword),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const AddPasswordPage(),
+                      ),
                     ),
                   ),
                 ),
-              ),
+              if (showPasswordRemoval)
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    minVerticalPadding: 20,
+                    leading: const CircleAvatar(
+                      child: Icon(Icons.lock_open_outlined),
+                    ),
+                    title: Text(strings.removePassword),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const RemovePasswordPage(),
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ],
         ),

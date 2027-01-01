@@ -509,6 +509,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.3.1"
+  pdf_manipulator:
+    dependency: "direct main"
+    description:
+      name: pdf_manipulator
+      sha256: b3a9bae7d8290ea1fbb5ce523e12774274146b2c1a1b7d31141781041d1f6e94
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.0.9"
   pdfium_dart:
     dependency: transitive
     description:

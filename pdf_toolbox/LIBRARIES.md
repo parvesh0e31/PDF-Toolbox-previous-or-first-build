@@ -14,7 +14,7 @@ mean this app has implemented or tested it yet.
 | PDF to PNG/JPEG at chosen DPI | `pdfrx`/PDFium rendering + Dart `image` 4.15.1 where encoding is needed | MIT for `image`; PDFium notices | Yes / Yes / Yes / Yes | Page rendering is supported; output DPI and memory use need per-page streaming and tests for large documents. |
 | Images to PDF, page size and margins | `pdfrx` 3.9.1 + Dart `image` 4.15.1 | MIT for both; PDFium notices | Yes / Yes / Yes / Yes | Implemented with ordered pages, A4/Letter/image-sized output, margins, EXIF orientation, a white background for transparency, image downscaling, and generated-file tests. |
 | Remove password with correct password | `pdfrx` / PDFium `PdfDocument.openFile` + `PdfDocument.saveTo(removeSecurity: true)` | MIT + PDFium notices | Yes / Yes / Yes / Yes | Implemented as a new validated copy, with prompt-only password handling, streaming output, and AES-256 tests for correct user/owner passwords, wrong-password rejection, and no-overwrite/source preservation. It does not prove that adding encryption is supported. |
-| Add AES-256 password | No verified free library/API for all four targets | — | — | The reviewed pdfrx save API has `removeSecurity`, but no matching security-creation option. Do not add an "add password" button until a free all-target encryption API is verified. |
+| Add AES-256 password | `pdf_manipulator` 6.0.9 (`pdf_oxide`) | MIT; engine is MIT/Apache-2.0 | Yes / Yes / Yes / Yes | Implemented as a separately validated copy with a required open password, ephemeral random owner password, optional source password, and viewer password prompt. Native builds and full transitive license notices still need release verification. |
 | Annotations, signatures, form filling | No verified cross-platform implementation selected | — | — | Drawing overlays can be flattened but does not equal editable PDF annotations or interactive form filling; no fake implementation. |
 | Watermark/page numbers | `pdf` can generate new PDF content; overlaying existing PDFs needs a safe composition API | Apache-2.0 | Not yet established | Do not claim this is supported by page reassembly alone; wait for an API that overlays and preserves source page contents. |
 | Camera scan | Flutter `camera` 0.12.2 | BSD-3-Clause | Android yes; desktop no | Camera package documents Android/iOS/Web, not Windows/macOS/Linux. Android-only feature is possible, but crop/deskew and permission handling need implementation. |
@@ -31,6 +31,7 @@ mean this app has implemented or tested it yet.
 - `pdfrx` and `file_picker`: MIT.
 - `file_selector`: Apache-2.0 and BSD-3-Clause.
 - `image`: MIT.
+- `pdf_manipulator`: MIT; its `pdf_oxide` engine is MIT/Apache-2.0.
 - `pdf`: Apache License 2.0.
 - Flutter's `camera`: BSD 3-Clause; it is not selected for desktop targets.
 - PDFium uses a BSD-style license and ships with third-party components. The
@@ -53,6 +54,9 @@ mean this app has implemented or tested it yet.
 - [pdfrx image import guide](https://github.com/espresso3389/pdfrx/blob/master/doc/Importing-Images-to-PDF.md)
 - [pdfrx docs index (search, bookmarks, text and image extraction)](https://github.com/espresso3389/pdfrx/blob/master/doc/README.md)
 - [pdfrx changelog](https://pub.dev/packages/pdfrx/changelog)
+- [`pdf_manipulator` package and platform support](https://pub.dev/packages/pdf_manipulator)
+- [`pdf_manipulator` license](https://pub.dev/packages/pdf_manipulator/license)
+- [`pdf_oxide` engine](https://github.com/oqtacore/pdf_oxide)
 - [Dart `pdf` package](https://pub.dev/packages/pdf)
 - [`file_picker` package](https://pub.dev/packages/file_picker)
 - [`file_selector` package](https://pub.dev/packages/file_selector)

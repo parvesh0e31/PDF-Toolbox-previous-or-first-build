@@ -25,6 +25,10 @@ accounts, uploads, ads, or tracking.
 - Remove PDF password protection when a valid user or owner password is
   supplied. The password is requested only when needed and is not saved; the
   result is a separate, validated copy.
+- Add AES-256 password protection to a PDF using a new password of at least
+  eight characters. The original is unchanged, the output is a validated
+  copy, and the app does not save either password. Protected PDFs can be
+  opened in the in-app viewer by entering their password.
 - The merge operation writes a new PDF, checks its page count, and does not
   intentionally replace an existing file or change its inputs.
 - Page edits and extracted pages are saved as new, validated PDF files.
@@ -34,7 +38,7 @@ accounts, uploads, ads, or tracking.
   app shows its location and offers an Open action.
 
 This is a tested feature build, not a finished PDF editor. It does not add
-passwords, OCR scans, compress PDFs, edit existing text, apply true redactions,
+OCR scans, compress PDFs, edit existing text, apply true redactions,
 fill forms, create signatures, or add annotations/watermarks. Those operations
 are intentionally absent rather than represented by unsafe substitutes.
 Generated files are initially stored in the app documents folder; use

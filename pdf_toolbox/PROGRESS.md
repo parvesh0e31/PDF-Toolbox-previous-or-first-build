@@ -11,7 +11,7 @@ Last updated: 2026-12-29
 - Confirmed current `pdfrx` documents Android, Windows, macOS, and Linux
   support, plus PDF viewing and page manipulation.
 - Confirmed `pdfrx` has a `removeSecurity: true` save option after a document
-  has been opened; AES-256 password creation is still unverified.
+  has been opened.
 - Implemented the Material 3 app shell, local PDF opening/viewing, reorderable
   merge screen, page splitting, thumbnail-based page organization, and safe
   temporary-file output for PDF operations.
@@ -34,6 +34,9 @@ Last updated: 2026-12-29
   original is left unchanged. Tests cover output validation, source
   preservation, damaged input, no-overwrite handling, and a generated AES-256
   fixture with correct user/owner and wrong passwords.
+- Added AES-256 PDF password protection with a required opening password,
+  optional password for an already-protected source, a random ephemeral owner
+  password, validated copy output, and password prompting in the viewer.
 - Enabled sandboxed macOS builds to read files explicitly selected by the
   user and save copies to a user-selected location, for both debug/profile
   and release builds.
@@ -60,7 +63,10 @@ Last updated: 2026-12-29
   generated files. Password removal also passed tests for AES-256 user and
   owner passwords, wrong-password rejection, cleanup, and source preservation.
   Output-copy tests cover extension preservation, creating the selected copy,
-  and selecting the source location. The suite reports 36 passing tests.
+  and selecting the source location. The   suite reports 40 passing tests.
+- Password-protection tests cover AES-256 encryption, correct-password
+  opening, wrong-password rejection, source preservation, no-overwrite
+  behavior, and temporary-file cleanup.
 - `flutter pub get`: passed.
 - Attempted `flutter build macos`; Flutter could prepare its framework, but
   the app build stopped because full Xcode is not installed.

@@ -670,6 +670,60 @@ abstract class AppLocalizations {
   /// **'Secure'**
   String get secure;
 
+  /// No description provided for @addPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Add PDF password'**
+  String get addPassword;
+
+  /// No description provided for @protectingPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding password...'**
+  String get protectingPdf;
+
+  /// No description provided for @passwordProtectionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an AES-256 encrypted copy of your PDF. The original is not changed, and passwords are not saved.'**
+  String get passwordProtectionHelp;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password (at least 8 characters)'**
+  String get newPassword;
+
+  /// No description provided for @confirmNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get confirmNewPassword;
+
+  /// No description provided for @existingPasswordOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing PDF password (if needed)'**
+  String get existingPasswordOptional;
+
+  /// No description provided for @passwordMinimumLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a password at least 8 characters long.'**
+  String get passwordMinimumLength;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match.'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @passwordProtectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add PDF password:'**
+  String get passwordProtectionError;
+
   /// No description provided for @removePassword.
   ///
   /// In en, this message translates to:
