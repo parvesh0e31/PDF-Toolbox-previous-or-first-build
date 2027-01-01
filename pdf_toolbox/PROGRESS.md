@@ -82,8 +82,8 @@ Last updated: 2027-01-01
 - Large files, cross-platform PDF fidelity, accessibility,
   search and bookmark behavior against real user documents.
 - Store/distribution signing with the user's release keys and full third-party
-  notices for the exact packaged native binaries. Current downloads are
-  unsigned release distributions (Android APKs use the debug signing key).
+  notices for the exact packaged native binaries. Android APKs use the debug
+  signing key; desktop builds are not publisher-signed.
 - Installer formats such as a Windows installer, macOS DMG, Linux AppImage, or
   Debian package; current desktop downloads are bundles.
 
