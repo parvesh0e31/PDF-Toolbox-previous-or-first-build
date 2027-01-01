@@ -77,15 +77,21 @@ SDK, and Windows/Linux builds need their native desktop toolchains.
 After the branch is pushed, open the repository's
 [Actions page](https://github.com/parvesh0e31/PDF-Toolbox-previous-or-first-build/actions)
 and choose a successful **PDF Toolbox platform builds** run to download its
-artifacts. Android produces an APK for direct testing and an AAB for a Play
-Store upload workflow (the AAB is not installed directly). Windows, macOS, and
-Linux x64 and Linux ARM64 artifacts are bundles, not native installers. The
-Linux ARM64 bundle is intended for aarch64 distributions such as Kali Linux.
+artifacts. Android produces smaller APKs split by processor architecture and a
+separate AAB for Play Store upload (the AAB is not installed directly). For
+most modern Android phones, download `pdf-toolbox-android-arm64-v8a`; use
+`pdf-toolbox-android-armeabi-v7a` only for 32-bit ARM devices, and
+`pdf-toolbox-android-x86_64` for compatible x86-64 devices or emulators.
+Windows, macOS, and Linux x64 and Linux ARM64 artifacts are bundles, not native
+installers. The Linux ARM64 bundle is intended for aarch64 distributions such
+as Kali Linux.
 The workflow does not produce a Windows installer, macOS DMG, Linux AppImage,
 or Debian package.
 Builds are not signed releases, and signing keys are not included.
 
 - **Windows:** extract the ZIP and run `pdf_toolbox.exe`.
+- **Android:** extract the selected ABI artifact and install its APK. Choose
+  the APK matching your device architecture; ARM64-v8a is the common choice.
 - **macOS:** extract the ZIP and open the `.app`; unsigned builds may be
   blocked by macOS security settings.
 - **Linux:** extract the archive and run `pdf_toolbox` from its bundle folder;

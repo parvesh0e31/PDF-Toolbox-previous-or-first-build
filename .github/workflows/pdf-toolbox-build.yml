@@ -46,14 +46,27 @@ jobs:
         working-directory: pdf_toolbox
         run: |
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --split-per-abi
           flutter build appbundle --release
       - uses: actions/upload-artifact@v4
         with:
-          name: pdf-toolbox-android
-          path: |
-            pdf_toolbox/build/app/outputs/flutter-apk/app-release.apk
-            pdf_toolbox/build/app/outputs/bundle/release/app-release.aab
+          name: pdf-toolbox-android-arm64-v8a
+          path: pdf_toolbox/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-toolbox-android-armeabi-v7a
+          path: pdf_toolbox/build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-toolbox-android-x86_64
+          path: pdf_toolbox/build/app/outputs/flutter-apk/app-x86_64-release.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-toolbox-android-play-store
+          path: pdf_toolbox/build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
 
   windows:
