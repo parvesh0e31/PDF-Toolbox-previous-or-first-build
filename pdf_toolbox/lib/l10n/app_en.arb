@@ -1,0 +1,218 @@
+{
+  "@@locale": "en",
+  "appTitle": "PDF Toolbox",
+  "home": "Home",
+  "recent": "Recent",
+  "searchTools": "Search tools",
+  "clearSearch": "Clear search",
+  "homeDescription": "Private, practical PDF tools for your everyday documents.",
+  "openPdf": "Open PDF",
+  "organize": "Organize",
+  "mergePdfs": "Merge PDFs",
+  "addPdfs": "Add PDFs",
+  "merge": "Merge",
+  "remove": "Remove",
+  "noPdfsSelected": "No PDFs selected yet.",
+  "selectAtLeastTwo": "Choose at least two PDF files to merge.",
+  "choosePdfFiles": "Choose PDF files",
+  "mergedSuccessfully": "Merged PDF saved",
+  "open": "Open",
+  "cancel": "Cancel",
+  "merging": "Merging PDFs…",
+  "noRecentFiles": "PDFs you open will appear here during this session.",
+  "pdfOpenError": "Could not open this PDF.",
+  "mergeError": "Could not merge these PDFs.",
+  "filePathUnavailable": "The selected file is not available as a local file.",
+  "emptySearch": "No matching tools.",
+  "splitPdfs": "Split PDF",
+  "selectPdf": "Choose a PDF",
+  "selectPdfFirst": "Choose a PDF first.",
+  "pageCount": "Pages: {count}",
+  "@pageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "preview": "Preview",
+  "splitMode": "Split method",
+  "everyPage": "One PDF per page",
+  "byPageRange": "By page range",
+  "everyNPages": "Every N pages",
+  "pageRanges": "Page ranges",
+  "pageRangesHint": "Example: 1-3,5-7",
+  "pagesPerFile": "Pages per PDF",
+  "splitOutputLocation": "Output files are saved in the app's documents folder.",
+  "enterPositivePageCount": "Enter a whole number greater than zero.",
+  "split": "Split",
+  "splitting": "Splitting...",
+  "splitError": "Could not split this PDF:",
+  "managePages": "Organize pages",
+  "rotateSelected": "Rotate selected",
+  "deleteSelected": "Delete selected",
+  "extractSelected": "Extract selected",
+  "selectedPageCount": "Selected: {count}",
+  "@selectedPageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dragPagesToReorder": "Tap pages to select them. Drag to reorder.",
+  "rotationApplied": "Will be rotated in the saved copy",
+  "pageNumber": "Page {number}",
+  "@pageNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "keepAtLeastOnePage": "Keep at least one page in the saved copy.",
+  "selectPagesToExtract": "Select one or more pages to extract.",
+  "saveOrganizedCopy": "Save organized copy",
+  "pageOperationError": "Could not process these pages:",
+  "convert": "Convert",
+  "pdfToImages": "PDF to images",
+  "imageDpi": "Image resolution",
+  "imageFormat": "Image format",
+  "imageOutputLocation": "Images are saved in the app's documents folder.",
+  "pdfContainsNoPages": "This PDF has no pages.",
+  "pdfToImagesError": "Could not export PDF pages:",
+  "export": "Export images",
+  "exporting": "Exporting images...",
+  "exportProgress": "{completed} of {total} pages exported",
+  "@exportProgress": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "imagesToPdf": "Images to PDF",
+  "addImages": "Add images",
+  "pageSize": "PDF page size",
+  "a4AutomaticOrientation": "A4, match image orientation",
+  "letterAutomaticOrientation": "Letter, match image orientation",
+  "fitImagePageSize": "Fit page to image",
+  "marginMillimeters": "Page margins: {margin} mm",
+  "@marginMillimeters": {
+    "placeholders": {
+      "margin": {
+        "type": "int"
+      }
+    }
+  },
+  "imagesToPdfHelp": "Images are ordered as shown. Transparency is placed on white and photo rotation is corrected.",
+  "noImagesSelected": "No images selected yet.",
+  "selectImagesFirst": "Choose one or more images first.",
+  "imagesToPdfError": "Could not create a PDF from these images:",
+  "createPdf": "Create PDF",
+  "creatingPdf": "Creating PDF...",
+  "recentFilesError": "Could not update the recent-file list:",
+  "bookmarks": "Bookmarks",
+  "bookmarkLoadError": "Could not load bookmarks:",
+  "noBookmarks": "This PDF has no bookmarks.",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "searchInPdf": "Search in PDF",
+  "previousMatch": "Previous match",
+  "nextMatch": "Next match",
+  "extractContent": "Extract text and images",
+  "extractText": "Text",
+  "extractImages": "Images",
+  "extractContentHelp": "Text extraction reads selectable text; it does not recognize scanned pages. Image extraction saves embedded image objects, not a screenshot of the whole page.",
+  "extract": "Extract",
+  "extracting": "Extracting...",
+  "extractProgress": "Processed {completed} of {total} pages",
+  "@extractProgress": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "extractError": "Could not extract PDF content:",
+  "noEmbeddedImages": "No embedded images were found in this PDF.",
+  "extractedText": "Extracted text",
+  "close": "Close",
+  "edit": "Edit",
+  "secure": "Secure",
+  "addPassword": "Add PDF password",
+  "protectingPdf": "Adding password...",
+  "passwordProtectionHelp": "Create an AES-256 encrypted copy of your PDF. The original is not changed, and passwords are not saved.",
+  "newPassword": "New password (at least 8 characters)",
+  "confirmNewPassword": "Confirm new password",
+  "existingPasswordOptional": "Existing PDF password (if needed)",
+  "passwordMinimumLength": "Use a password at least 8 characters long.",
+  "passwordsDoNotMatch": "The passwords do not match.",
+  "passwordProtectionError": "Could not add PDF password:",
+  "removePassword": "Remove PDF password",
+  "removingPassword": "Removing password...",
+  "passwordRemovalHelp": "Enter the correct document password when asked. A new unprotected copy is created; the original is not changed. The password is not saved.",
+  "pdfPasswordRequired": "Enter the PDF password",
+  "password": "Password",
+  "continueAction": "Continue",
+  "passwordRemovalError": "Could not remove PDF protection:",
+  "selectPages": "Select pages",
+  "choosePagesToSplit": "Select at least one page to split.",
+  "saveCopy": "Save a copy",
+  "savingCopy": "Saving...",
+  "outputSavedTo": "Saved copy to {path}",
+  "@outputSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "outputSaveError": "Could not save a copy:",
+  "outputAlreadyAtLocation": "The file is already at that location.",
+  "mergeDescription": "Combine several documents into one PDF.",
+  "splitDescription": "Save page ranges or individual pages as new PDFs.",
+  "managePagesDescription": "Reorder, rotate, remove, or extract pages.",
+  "pdfToImagesDescription": "Export PDF pages as image files.",
+  "imagesToPdfDescription": "Create a PDF from selected images.",
+  "extractDescription": "Save selectable text or embedded images.",
+  "addPasswordDescription": "Protect a copy with AES-256 encryption.",
+  "removePasswordDescription": "Create an unprotected copy with the correct password.",
+  "compressPdf": "Compress PDF",
+  "compressDescription": "Reduce file size with a lossless option and image presets.",
+  "addWatermark": "Add text watermark",
+  "watermarkDescription": "Stamp readable text across every page.",
+  "editMetadata": "Edit PDF details",
+  "metadataDescription": "Update the title, author, subject, and keywords.",
+  "compressionPreset": "Compression profile",
+  "compressionLossless": "Lossless (preserve image quality)",
+  "compressionEbook": "eBook (smaller images)",
+  "compressionScreen": "Screen (smallest images)",
+  "compressionPrint": "Print (higher image quality)",
+  "compressionHelp": "Lossless is selected by default. Other profiles may reduce image quality to shrink the PDF. The original file is never changed.",
+  "watermarkText": "Watermark text",
+  "watermarkOpacity": "Opacity: {opacity}",
+  "@watermarkOpacity": {
+    "placeholders": {
+      "opacity": {
+        "type": "String"
+      }
+    }
+  },
+  "watermarkHelp": "The text is added to every page in the saved copy. It does not remove or redact the original page content.",
+  "watermarkTextRequired": "Enter text to add as a watermark.",
+  "metadataTitle": "Title",
+  "metadataAuthor": "Author",
+  "metadataSubject": "Subject",
+  "metadataKeywords": "Keywords",
+  "metadataHelp": "Empty fields are removed from the saved copy. Other existing document details are preserved.",
+  "processingPdf": "Processing PDF...",
+  "pdfEditError": "Could not process this PDF:",
+  "pdfOutputInAppFolder": "A new copy is saved in the app's documents folder."
+}

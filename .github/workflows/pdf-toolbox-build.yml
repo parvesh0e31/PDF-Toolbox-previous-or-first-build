@@ -1,0 +1,196 @@
+name: PDF Toolbox platform builds
+
+on:
+  pull_request:
+    paths:
+      - "pdf_toolbox/**"
+      - ".github/workflows/pdf-toolbox-build.yml"
+      - "!pdf_toolbox/**/*.md"
+  push:
+    paths:
+      - "pdf_toolbox/**"
+      - ".github/workflows/pdf-toolbox-build.yml"
+      - "!pdf_toolbox/**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: "1.93"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Analyze and test
+        working-directory: pdf_toolbox
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+  android:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: "1.93"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Configure Android NDK for the native PDF engine
+        run: |
+          NDK_DIR="$(find "$ANDROID_HOME/ndk" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          if [ -z "$NDK_DIR" ]; then
+            echo "No Android NDK installation was found under $ANDROID_HOME/ndk." >&2
+            exit 1
+          fi
+          echo "ANDROID_NDK_HOME=$NDK_DIR" >> "$GITHUB_ENV"
+      - name: Build APK and Play Store bundle
+        working-directory: pdf_toolbox
+        run: |
+          flutter pub get
+          flutter build apk --release --split-per-abi
+          flutter build appbundle --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-toolbox-android-arm64-v8a
+          path: pdf_toolbox/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-toolbox-android-armeabi-v7a
+          path: pdf_toolbox/build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-toolbox-android-x86_64
+          path: pdf_toolbox/build/app/outputs/flutter-apk/app-x86_64-release.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-toolbox-android-play-store
+          path: pdf_toolbox/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+  windows:
+    needs: checks
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: "1.93"
+          cache: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Build Windows app
+        run: |
+          $shortWorkspace = Join-Path $env:RUNNER_TEMP 'pdf-toolbox'
+          robocopy $env:GITHUB_WORKSPACE $shortWorkspace /E /NFL /NDL /NJH /NJS /NP
+          if ($LASTEXITCODE -gt 7) { exit $LASTEXITCODE }
+          Set-Location (Join-Path $shortWorkspace 'pdf_toolbox')
+          flutter pub get
+          flutter build windows --release
+          Compress-Archive -Path (Join-Path $shortWorkspace 'pdf_toolbox\build\windows\x64\runner\Release\*') -DestinationPath "$env:GITHUB_WORKSPACE\pdf-toolbox-windows.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-toolbox-windows
+          path: pdf-toolbox-windows.zip
+          if-no-files-found: error
+
+  macos:
+    needs: checks
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: "1.93"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Build macOS app
+        working-directory: pdf_toolbox
+        run: |
+          flutter pub get
+          flutter build macos --release
+      - name: Package macOS app files
+        run: ditto -c -k --sequesterRsrc --keepParent pdf_toolbox/build/macos/Build/Products/Release/pdf_toolbox.app pdf-toolbox-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-toolbox-macos
+          path: pdf-toolbox-macos.zip
+          if-no-files-found: error
+
+  linux:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: "1.93"
+      - name: Install Linux desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Build Linux app
+        working-directory: pdf_toolbox
+        run: |
+          flutter pub get
+          flutter build linux --release
+          tar -czf ../pdf-toolbox-linux.tar.gz -C build/linux/x64/release/bundle .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-toolbox-linux
+          path: pdf-toolbox-linux.tar.gz
+          if-no-files-found: error
+
+  linux-arm64:
+    needs: checks
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: "1.93"
+      - name: Install Linux desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
+      - name: Install pinned Flutter SDK
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$HOME/flutter"
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+          "$HOME/flutter/bin/flutter" --version
+      - name: Build Linux ARM64 app
+        working-directory: pdf_toolbox
+        run: |
+          flutter pub get
+          flutter build linux --release
+          tar -czf ../pdf-toolbox-linux-aarch64.tar.gz -C build/linux/arm64/release/bundle .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-toolbox-linux-aarch64
+          path: pdf-toolbox-linux-aarch64.tar.gz
+          if-no-files-found: error
