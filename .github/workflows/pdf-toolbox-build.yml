@@ -100,11 +100,13 @@ jobs:
           cache: true
       - name: Build Windows app
         run: |
-          subst X: $env:GITHUB_WORKSPACE
-          Set-Location X:\pdf_toolbox
+          $shortWorkspace = Join-Path $env:RUNNER_TEMP 'pdf-toolbox'
+          robocopy $env:GITHUB_WORKSPACE $shortWorkspace /E /NFL /NDL /NJH /NJS /NP
+          if ($LASTEXITCODE -gt 7) { exit $LASTEXITCODE }
+          Set-Location (Join-Path $shortWorkspace 'pdf_toolbox')
           flutter pub get
           flutter build windows --release
-          Compress-Archive -Path X:\pdf_toolbox\build\windows\x64\runner\Release\* -DestinationPath "$env:GITHUB_WORKSPACE\pdf-toolbox-windows.zip"
+          Compress-Archive -Path (Join-Path $shortWorkspace 'pdf_toolbox\build\windows\x64\runner\Release\*') -DestinationPath "$env:GITHUB_WORKSPACE\pdf-toolbox-windows.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: pdf-toolbox-windows
