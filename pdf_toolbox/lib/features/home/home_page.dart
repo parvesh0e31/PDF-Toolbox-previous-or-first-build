@@ -443,8 +443,6 @@ class _HomePageState extends State<HomePage> {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        Text(strings.recent, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 12),
         for (final file in _recentFiles)
           ListTile(
             leading: const Icon(Icons.picture_as_pdf_outlined),
