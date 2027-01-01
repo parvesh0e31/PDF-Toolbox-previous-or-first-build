@@ -54,8 +54,8 @@ See [LIBRARIES.md](LIBRARIES.md) for what can and cannot be added safely, and
 
 ## Run and check the project
 
-Install Flutter 3.50.1 with Dart 3.14, then open a terminal in this folder and
-run:
+Install Flutter 3.50.1 with Dart 3.14 and Rust 1.93, then open a terminal in
+this folder and run:
 
 ```sh
 flutter pub get
@@ -74,9 +74,11 @@ flutter run -d <device-id>
 ```
 
 Replace `<device-id>` with the Android device ID shown by `flutter devices`.
-Each target also needs its platform's development tools. In particular,
-macOS builds need the full Xcode installation, Android builds need the Android
-SDK, and Windows/Linux builds need their native desktop toolchains.
+The PDF engine is compiled from source with only the features this app uses;
+local builds therefore require Rust 1.93. Android builds also need the Android
+NDK. Each target needs its platform's development tools. In particular, macOS
+builds need the full Xcode installation, Android builds need the Android SDK,
+and Windows/Linux builds need their native desktop toolchains.
 
 ## Build outputs
 

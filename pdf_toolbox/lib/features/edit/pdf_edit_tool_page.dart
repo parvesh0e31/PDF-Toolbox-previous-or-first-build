@@ -110,6 +110,7 @@ class _PdfEditToolPageState extends State<PdfEditToolPage> {
             preset: _preset,
             inputPassword: password,
           );
+          break;
         case PdfEditTool.watermark:
           await _watermark.addTextWatermark(
             input: input,
@@ -118,6 +119,7 @@ class _PdfEditToolPageState extends State<PdfEditToolPage> {
             opacity: _opacity,
             inputPassword: password,
           );
+          break;
         case PdfEditTool.metadata:
           await _metadata.update(
             input: input,
@@ -128,6 +130,7 @@ class _PdfEditToolPageState extends State<PdfEditToolPage> {
             keywords: _keywordsController.text,
             inputPassword: password,
           );
+          break;
       }
       if (mounted) setState(() => _output = output);
     } catch (error) {
