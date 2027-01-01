@@ -17,7 +17,9 @@ import '../split/split_page.dart';
 import '../viewer/pdf_viewer_page.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, this.recentFilesStore});
+
+  final RecentFilesStore? recentFilesStore;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -26,12 +28,13 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _searchController = TextEditingController();
   final _recentFiles = <File>[];
-  final _recentFilesStore = RecentFilesStore();
+  late final RecentFilesStore _recentFilesStore;
   int _destination = 0;
 
   @override
   void initState() {
     super.initState();
+    _recentFilesStore = widget.recentFilesStore ?? RecentFilesStore();
     _loadRecentFiles();
   }
 

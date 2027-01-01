@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'data/recent_files_store.dart';
 import 'features/home/home_page.dart';
 import 'l10n/app_localizations.dart';
 
 class PdfToolboxApp extends StatelessWidget {
-  const PdfToolboxApp({super.key});
+  const PdfToolboxApp({super.key, this.recentFilesStore});
+
+  final RecentFilesStore? recentFilesStore;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +32,7 @@ class PdfToolboxApp extends StatelessWidget {
         useMaterial3: true,
         visualDensity: VisualDensity.standard,
       ),
-      home: const HomePage(),
+      home: HomePage(recentFilesStore: recentFilesStore),
     );
   }
 }

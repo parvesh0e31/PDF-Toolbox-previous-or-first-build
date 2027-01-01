@@ -99,7 +99,7 @@ class PdfWatermarkService {
     required String text,
     double opacity = 0.3,
     String? inputPassword,
-  }) {
+  }) async {
     final watermark = text.trim();
     if (watermark.isEmpty) {
       throw ArgumentError.value(text, 'text', 'must not be empty.');
@@ -108,7 +108,7 @@ class PdfWatermarkService {
       throw ArgumentError.value(opacity, 'opacity', 'must be between 0 and 1.');
     }
 
-    return _writePdfCopy(
+    await _writePdfCopy(
       input: input,
       output: output,
       inputPassword: inputPassword,

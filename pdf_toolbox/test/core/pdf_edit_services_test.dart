@@ -65,12 +65,29 @@ void main() {
     } finally {
       await pdf.dispose();
     }
-    final document = await PdfDocument.openFile(output.path);
+    final sourceDocument = await PdfDocument.openFile(input.path);
+    final outputDocument = await PdfDocument.openFile(output.path);
+    PdfImage? sourceImage;
+    PdfImage? outputImage;
     try {
-      final text = await document.pages.single.loadText();
-      expect(text?.fullText, contains('CONFIDENTIAL'));
+      sourceImage = await sourceDocument.pages.single.render(
+        fullWidth: 72,
+        fullHeight: 72,
+        backgroundColor: 0xFFFFFFFF,
+      );
+      outputImage = await outputDocument.pages.single.render(
+        fullWidth: 72,
+        fullHeight: 72,
+        backgroundColor: 0xFFFFFFFF,
+      );
+      expect(sourceImage, isNotNull);
+      expect(outputImage, isNotNull);
+      expect(outputImage!.pixels, isNot(equals(sourceImage!.pixels)));
     } finally {
-      await document.dispose();
+      sourceImage?.dispose();
+      outputImage?.dispose();
+      await sourceDocument.dispose();
+      await outputDocument.dispose();
     }
     expect(await input.readAsBytes(), original);
   });

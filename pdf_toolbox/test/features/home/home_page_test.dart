@@ -1,15 +1,19 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pdf_toolbox/app.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:pdf_toolbox/data/recent_files_store.dart';
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
-
   testWidgets('search shows matching tools without unrelated headings', (
     tester,
   ) async {
-    await tester.pumpWidget(const PdfToolboxApp());
+    await tester.pumpWidget(
+      PdfToolboxApp(
+        recentFilesStore: RecentFilesStore(
+          preferences: _MemoryRecentPreferences(),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextField), 'password');
@@ -25,7 +29,13 @@ void main() {
   testWidgets('search shows a useful empty state and can be cleared', (
     tester,
   ) async {
-    await tester.pumpWidget(const PdfToolboxApp());
+    await tester.pumpWidget(
+      PdfToolboxApp(
+        recentFilesStore: RecentFilesStore(
+          preferences: _MemoryRecentPreferences(),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextField), 'nothing matches');
@@ -37,4 +47,16 @@ void main() {
     expect(find.text('Organize'), findsOneWidget);
     expect(find.text('No matching tools.'), findsNothing);
   });
+}
+
+class _MemoryRecentPreferences implements RecentFilePreferences {
+  List<String> _paths = [];
+
+  @override
+  Future<List<String>?> getStringList(String key) async => _paths;
+
+  @override
+  Future<void> setStringList(String key, List<String> value) async {
+    _paths = List.of(value);
+  }
 }
