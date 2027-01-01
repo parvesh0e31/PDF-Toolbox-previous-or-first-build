@@ -82,23 +82,28 @@ and Windows/Linux builds need their native desktop toolchains.
 
 ## Build outputs
 
-After the branch is pushed, open the repository's
-[Actions page](https://github.com/parvesh0e31/PDF-Toolbox-previous-or-first-build/actions)
-and choose a successful **PDF Toolbox platform builds** run to download its
-artifacts. Android produces smaller APKs split by processor architecture and a
-separate AAB for Play Store upload (the AAB is not installed directly). For
-most modern Android phones, download `pdf-toolbox-android-arm64-v8a`; use
-`pdf-toolbox-android-armeabi-v7a` only for 32-bit ARM devices, and
-`pdf-toolbox-android-x86_64` for compatible x86-64 devices or emulators.
-Windows, macOS, and Linux x64 and Linux ARM64 artifacts are bundles, not native
-installers. The Linux ARM64 bundle is intended for aarch64 distributions such
-as Kali Linux.
+Download the current
+[PDF Toolbox v0.2.0 pre-release](https://github.com/parvesh0e31/PDF-Toolbox-previous-or-first-build/releases/tag/v0.2.0).
+Android produces APKs split by processor architecture and a separate AAB. The
+AAB is not installed directly. For most modern Android phones, download
+`pdf-toolbox-android-arm64-v8a`; use `pdf-toolbox-android-armeabi-v7a` only for
+32-bit ARM devices, and `pdf-toolbox-android-x86_64` for compatible x86-64
+devices or emulators. Windows, macOS, Linux x64, and Linux ARM64 artifacts are
+bundles, not native installers. The Linux ARM64 bundle is intended for
+aarch64 distributions such as Kali Linux.
+
+The ARM64 APK is 35.94 MiB, about 29.5% smaller than the previous 51.00 MiB
+build. The APK remains a debug-signed testing build; the AAB is not ready for
+Play Store submission without your private release key. Desktop packages are
+unsigned and may trigger operating-system security warnings.
+
+Successful build artifacts are also available from the repository's
+[Actions page](https://github.com/parvesh0e31/PDF-Toolbox-previous-or-first-build/actions).
 The workflow does not produce a Windows installer, macOS DMG, Linux AppImage,
 or Debian package.
-Builds are not signed releases, and signing keys are not included.
-Android release artifacts currently use the development/debug signing key. The
-APK can be installed for testing, but the AAB must be rebuilt with your private
-Play Store release key before it can be published.
+Builds are not signed with publisher keys, and signing keys are not included.
+The APK can be installed for testing, but the AAB must be rebuilt with your
+private Play Store release key before it can be published.
 
 - **Windows:** extract the ZIP and run `pdf_toolbox.exe`.
 - **Android:** extract the selected ABI artifact and install its APK. Choose
@@ -131,6 +136,7 @@ flutter build linux --release
 
 ## License
 
-The project has not selected a project-wide license yet. Dependency licenses
-and PDFium notice requirements are summarized in [LIBRARIES.md](LIBRARIES.md);
-complete notices must be prepared before distribution.
+The project has not selected a project-wide license. Flutter-generated
+dependency notices are embedded in the app; a separate legal review of the
+exact native-binary notices remains outstanding before wider distribution.
+See [LIBRARIES.md](LIBRARIES.md) for the current dependency and license notes.

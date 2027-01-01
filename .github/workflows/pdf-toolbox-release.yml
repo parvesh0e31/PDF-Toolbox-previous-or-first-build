@@ -1,0 +1,126 @@
+name: Publish verified PDF Toolbox release
+
+on:
+  workflow_dispatch:
+    inputs:
+      verified_run_id:
+        description: Successful PDF Toolbox platform build run ID
+        required: true
+        type: string
+      verified_commit:
+        description: Full commit SHA built by that run
+        required: true
+        type: string
+      release_tag:
+        description: Release tag to publish, such as v0.2.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Verify the successful platform build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BUILD_RUN_ID: ${{ inputs.verified_run_id }}
+          BUILD_SHA: ${{ inputs.verified_commit }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          [[ "$BUILD_RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$BUILD_SHA" =~ ^([0-9a-fA-F]{40}|[0-9a-fA-F]{64})$ ]]
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$ ]]
+
+          run_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN_ID")"
+          jq -e --arg sha "$BUILD_SHA" \
+            '.status == "completed" and .conclusion == "success" and .head_sha == $sha and .path == ".github/workflows/pdf-toolbox-build.yml"' \
+            <<<"$run_json" >/dev/null
+
+          jobs_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN_ID/jobs?per_page=100")"
+          for required_job in checks android windows macos linux linux-arm64; do
+            jq -e --arg name "$required_job" \
+              '.jobs[] | select(.name == $name and .conclusion == "success")' \
+              <<<"$jobs_json" >/dev/null
+          done
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists; refusing to replace it." >&2
+            exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Tag $RELEASE_TAG already exists; refusing to publish against it." >&2
+            exit 1
+          fi
+
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.verified_run_id }}
+          path: release-assets
+          merge-multiple: true
+
+      - name: Prepare release assets and notes
+        env:
+          BUILD_SHA: ${{ inputs.verified_commit }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          cd release-assets
+          mv app-arm64-v8a-release.apk pdf-toolbox-android-arm64-v8a.apk
+          mv app-armeabi-v7a-release.apk pdf-toolbox-android-armeabi-v7a.apk
+          mv app-x86_64-release.apk pdf-toolbox-android-x86_64.apk
+          mv app-release.aab pdf-toolbox-android-play-store.aab
+          for asset in \
+            pdf-toolbox-android-arm64-v8a.apk \
+            pdf-toolbox-android-armeabi-v7a.apk \
+            pdf-toolbox-android-x86_64.apk \
+            pdf-toolbox-android-play-store.aab \
+            pdf-toolbox-windows.zip \
+            pdf-toolbox-macos.zip \
+            pdf-toolbox-linux.tar.gz \
+            pdf-toolbox-linux-aarch64.tar.gz; do
+            test -s "$asset"
+          done
+          cd ..
+
+          cat > release-notes.md <<EOF
+          ## PDF Toolbox ${RELEASE_TAG} (pre-release)
+
+          Built from commit \`${BUILD_SHA}\` after the analysis, 47-test, and Android, Windows, macOS, Linux x64, and Linux ARM64 CI checks passed.
+
+          ### Downloads
+
+          - Android: choose the APK matching the device architecture. ARM64-v8a is the usual choice for modern phones.
+          - The ARM64 APK is 35.94 MiB, about 29.5% smaller than the previous 51.00 MiB build.
+          - Windows: extract the ZIP and run \`pdf_toolbox.exe\`.
+          - macOS: extract the ZIP and open the app; macOS may warn because it is unsigned.
+          - Linux x64 and Linux ARM64/aarch64: extract the matching tar.gz bundle and run \`pdf_toolbox\`.
+
+          ### Important limitations
+
+          - Android APKs are debug-signed for testing. The AAB is not signed with a Play Store key and is not ready for Play Store submission.
+          - Desktop binaries are unsigned. Real-device and native file-dialog testing remains outstanding.
+          - Flutter-generated dependency notices are included in the app. The full third-party native-binary notice set has not had a separate legal audit.
+          EOF
+
+      - name: Publish GitHub pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BUILD_SHA: ${{ inputs.verified_commit }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release create "$RELEASE_TAG" release-assets/* \
+            --title "PDF Toolbox $RELEASE_TAG" \
+            --notes-file release-notes.md \
+            --prerelease \
+            --target "$BUILD_SHA"

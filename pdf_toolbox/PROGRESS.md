@@ -65,25 +65,31 @@ Last updated: 2027-01-01
 - Added GitHub Actions builds for analysis/tests, Android APKs split by ABI,
   Android Play Store AAB, Windows, macOS, Linux x64, and Linux ARM64/aarch64.
 - Added an ARM64 Linux bundle for Kali and other aarch64 distributions.
-- Verified all CI jobs passed on commit `90cb2a8` in run
-  [53126968796](https://github.com/parvesh0e31/PDF-Toolbox-previous-or-first-build/actions/runs/53126968796).
-- The Android ARM64 APK artifact is about 24.86 MiB; the separate Play Store
-  AAB is about 136 MiB and is not for direct installation.
+- Verified analysis, all 47 tests, and Android, Windows, macOS, Linux x64, and
+  Linux ARM64 builds on commit `ebdbc2a331839481671b3fe6157e027385987bc1` in
+  [run 53135432530](https://github.com/parvesh0e31/PDF-Toolbox-previous-or-first-build/actions/runs/53135432530).
+- Measured the ARM64 APK file at 37,680,810 bytes (35.94 MiB), down from
+  53,474,570 bytes (51.00 MiB) on the previous build: 29.5% smaller. The
+  GitHub Actions artifact wrapper is compressed separately from the APK.
+- Added a release workflow that only publishes assets after verifying the
+  selected successful build run, exact commit SHA, and every platform job.
 
 ## Tested
 
 - `dart format lib test`: passed.
-- `flutter analyze`: passed with no issues.
-- `flutter test`: passed; merge, split, page organization, range parsing, and
-  image conversion, text/image extraction, and recent-file store tests use
-  generated files. Password removal also passed tests for AES-256 user and
-  owner passwords, wrong-password rejection, cleanup, and source preservation.
-  Output-copy tests cover extension preservation, creating the selected copy,
-  and selecting the source location. The suite reports 40 passing tests.
+- CI `flutter analyze`: passed with no issues.
+- CI `flutter test`: all 47 tests passed. Generated-file tests cover merge,
+  split, page organization, range parsing, image conversion, text/image
+  extraction, and recent-file storage. Password-removal tests cover AES-256
+  user and owner passwords, wrong-password rejection, cleanup, and source
+  preservation. Output-copy tests cover extension preservation, creating the
+  selected copy, and selecting the source location.
 - Password-protection tests cover AES-256 encryption, correct-password
   opening, wrong-password rejection, source preservation, no-overwrite
   behavior, and temporary-file cleanup.
 - `flutter pub get`: passed.
+- All five platform build jobs (Android, Windows, macOS, Linux x64, and Linux
+  ARM64/aarch64) passed in the latest verification run.
 - Attempted `flutter build macos`; Flutter could prepare its framework, but
   the app build stopped because full Xcode is not installed.
 
@@ -94,9 +100,10 @@ Last updated: 2027-01-01
   real user interaction; CI confirms the code builds, not the device UX.
 - Large files, cross-platform PDF fidelity, accessibility,
   search and bookmark behavior against real user documents.
-- Store/distribution signing with the user's release keys and full third-party
-  notices for the exact packaged native binaries. Android APKs use the debug
-  signing key; desktop builds are not publisher-signed.
+- Store signing with the user's release keys and a separate legal review of
+  third-party notices for the exact packaged native binaries. Android APKs use
+  the debug signing key; desktop builds are not publisher-signed.
+- Actual Play Store upload, app installation, and interactive file-picker UX.
 - Installer formats such as a Windows installer, macOS DMG, Linux AppImage, or
   Debian package; current desktop downloads are bundles.
 
@@ -104,8 +111,9 @@ Last updated: 2027-01-01
 
 - Install the latest Android ARM64 APK on a real device and verify saving to a
   user-selected location.
-- Add the appropriate release signing keys and generate complete dependency
-  notices before publishing signed releases.
+- Add the appropriate private signing keys before any Play Store or signed
+  desktop release, and complete a separate legal review of native-binary
+  notices.
 - Decide which advanced operations are actually required. Safe, tested
   implementations are not currently selected for OCR, true redaction,
   existing-text replacement, signatures, or interactive form filling; the app
