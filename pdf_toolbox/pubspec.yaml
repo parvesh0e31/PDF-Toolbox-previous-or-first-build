@@ -24,7 +24,7 @@ dependencies:
 hooks:
   user_defines:
     pdf_manipulator:
-      keep: [render]
+      keep: [render, signatures, pdfa, office]
       build: size
 
 dev_dependencies:

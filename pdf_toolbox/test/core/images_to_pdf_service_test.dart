@@ -150,6 +150,50 @@ void main() {
       await document.dispose();
     }
   });
+
+  test('creates A3 landscape, custom, and grayscale outputs', () async {
+    final file = await _createImage(directory, 'source.png', 40, 20);
+
+    final a3Output = File('${directory.path}/a3.pdf');
+    await service.createPdf(
+      images: [file],
+      output: a3Output,
+      options: const ImagePdfOptions(
+        pageSize: ImagePdfPageSize.a3,
+        orientation: ImagePdfOrientation.landscape,
+        grayscale: true,
+      ),
+    );
+
+    final a3Document = await PdfDocument.openFile(a3Output.path);
+    try {
+      expect(a3Document.pages.single.width, closeTo(1191, 1));
+      expect(a3Document.pages.single.height, closeTo(842, 1));
+    } finally {
+      await a3Document.dispose();
+    }
+
+    final customOutput = File('${directory.path}/custom.pdf');
+    await service.createPdf(
+      images: [file],
+      output: customOutput,
+      options: const ImagePdfOptions(
+        pageSize: ImagePdfPageSize.custom,
+        orientation: ImagePdfOrientation.portrait,
+        customWidthMillimeters: 100,
+        customHeightMillimeters: 150,
+        fit: ImagePdfFit.cover,
+      ),
+    );
+
+    final customDocument = await PdfDocument.openFile(customOutput.path);
+    try {
+      expect(customDocument.pages.single.width, closeTo(283.5, 1));
+      expect(customDocument.pages.single.height, closeTo(425.2, 1));
+    } finally {
+      await customDocument.dispose();
+    }
+  });
 }
 
 Future<File> _createImage(

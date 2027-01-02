@@ -24,6 +24,14 @@ accounts, uploads, ads, or tracking.
   This is a visible overlay, not secure redaction or removal of page content.
 - Edit PDF title, author, subject, and keywords while keeping the source file
   unchanged.
+- Create images-to-PDF with a live split-screen preview, A3/A4/A5/Letter/Legal/custom
+  page sizes, orientation, contain/cover/stretch fitting, DPI and JPEG quality
+  controls, grayscale output, image rotation/reordering, and optional AES-256
+  protection in the final generated copy.
+- Permanently redact selected PDF regions using the native engine's destructive
+  redaction operation. Redaction removes underlying content instead of drawing
+  a decorative rectangle.
+- Duplicate and reorder pages in the page organizer.
 - Export every PDF page as PNG or JPEG at 72, 150, or 300 DPI.
 - Convert an ordered list of images into a multi-page PDF, with A4, Letter, or
   image-sized pages and adjustable margins. Photo orientation is corrected and
@@ -47,6 +55,10 @@ This is a feature build, not a full PDF editor. It does not add OCR scans,
 replace existing page text, apply true redactions, fill forms, or create
 signatures. Those operations are intentionally absent rather than represented
 by unsafe substitutes.
+Permanent region redaction is now implemented for inspected PDF coordinate
+regions. It does not yet provide visual drag-to-select redaction rectangles.
+Existing-text object replacement is also not claimed: native PDF text editing
+requires a font/layout-preserving engine that is not yet verified.
 Generated files are initially stored in the app documents folder; use
 **Save a copy** on a completed result to choose a destination on your device.
 See [LIBRARIES.md](LIBRARIES.md) for what can and cannot be added safely, and

@@ -73,12 +73,19 @@ Last updated: 2027-01-01
   GitHub Actions artifact wrapper is compressed separately from the APK.
 - Added a release workflow that only publishes assets after verifying the
   selected successful build run, exact commit SHA, and every platform job.
+- Added an advanced image-to-PDF workspace with a live PDF preview,
+  A3/A4/A5/Letter/Legal/custom page sizes, orientation, contain/cover/stretch
+  fitting, DPI/JPEG quality/grayscale controls, image reorder and rotation,
+  and optional AES-256 protection.
+- Added a native permanent-redaction workflow for page-coordinate regions and
+  page duplication in the organizer. Existing-text object replacement remains
+  explicitly unimplemented rather than simulated.
 
 ## Tested
 
 - `dart format lib test`: passed.
 - CI `flutter analyze`: passed with no issues.
-- CI `flutter test`: all 47 tests passed. Generated-file tests cover merge,
+- CI `flutter test`: all 50 tests passed. Generated-file tests cover merge,
   split, page organization, range parsing, image conversion, text/image
   extraction, and recent-file storage. Password-removal tests cover AES-256
   user and owner passwords, wrong-password rejection, cleanup, and source

@@ -12,6 +12,7 @@ import '../extract/pdf_extract_page.dart';
 import '../merge/merge_page.dart';
 import '../pages/page_organizer_page.dart';
 import '../secure/add_password_page.dart';
+import '../secure/redaction_page.dart';
 import '../secure/remove_password_page.dart';
 import '../split/split_page.dart';
 import '../viewer/pdf_viewer_page.dart';
@@ -190,9 +191,8 @@ class _HomePageState extends State<HomePage> {
     final query = _searchController.text.trim().toLowerCase();
     final groups = _toolGroups(strings)
         .map((group) {
-          final matchesCategory = query.isEmpty || group.title
-              .toLowerCase()
-              .contains(query);
+          final matchesCategory =
+              query.isEmpty || group.title.toLowerCase().contains(query);
           return _ToolGroup(
             group.title,
             group.tools
@@ -336,6 +336,12 @@ class _HomePageState extends State<HomePage> {
         strings.removePasswordDescription,
         Icons.lock_open_outlined,
         () => const RemovePasswordPage(),
+      ),
+      const _ToolItem(
+        'Permanent redaction',
+        'Remove underlying page content within selected regions.',
+        Icons.privacy_tip_outlined,
+        RedactionPage.new,
       ),
     ]),
   ];

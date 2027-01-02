@@ -415,8 +415,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imagesToPdfDescription => 'Create a PDF from selected images.';
 
   @override
-  String get extractDescription =>
-      'Save selectable text or embedded images.';
+  String get extractDescription => 'Save selectable text or embedded images.';
 
   @override
   String get addPasswordDescription =>
@@ -437,8 +436,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addWatermark => 'Add text watermark';
 
   @override
-  String get watermarkDescription =>
-      'Stamp readable text across every page.';
+  String get watermarkDescription => 'Stamp readable text across every page.';
 
   @override
   String get editMetadata => 'Edit PDF details';

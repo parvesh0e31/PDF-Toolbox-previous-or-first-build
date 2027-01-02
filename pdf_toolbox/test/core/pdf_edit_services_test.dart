@@ -33,21 +33,24 @@ void main() {
     await directory.delete(recursive: true);
   });
 
-  test('compresses into a valid copy and leaves the source unchanged', () async {
-    final original = await input.readAsBytes();
-    final output = File('${directory.path}/compressed.pdf');
+  test(
+    'compresses into a valid copy and leaves the source unchanged',
+    () async {
+      final original = await input.readAsBytes();
+      final output = File('${directory.path}/compressed.pdf');
 
-    await PdfCompressionService().compress(input: input, output: output);
+      await PdfCompressionService().compress(input: input, output: output);
 
-    final pdf = Pdf();
-    try {
-      expect((await pdf.info(PdfFile(output))).pageCount, 1);
-    } finally {
-      await pdf.dispose();
-    }
-    expect(await output.length(), lessThanOrEqualTo(original.length));
-    expect(await input.readAsBytes(), original);
-  });
+      final pdf = Pdf();
+      try {
+        expect((await pdf.info(PdfFile(output))).pageCount, 1);
+      } finally {
+        await pdf.dispose();
+      }
+      expect(await output.length(), lessThanOrEqualTo(original.length));
+      expect(await input.readAsBytes(), original);
+    },
+  );
 
   test('adds a watermark without changing the source pages', () async {
     final original = await input.readAsBytes();
