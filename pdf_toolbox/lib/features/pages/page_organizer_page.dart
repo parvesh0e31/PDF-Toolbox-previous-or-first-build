@@ -102,6 +102,22 @@ class _PageOrganizerPageState extends State<PageOrganizerPage> {
     });
   }
 
+  void _duplicateSelected() {
+    final selected = _pages
+        .where((page) => page.selected)
+        .map(
+          (page) =>
+              _EditablePage(pageNumber: page.pageNumber)
+                ..clockwiseQuarterTurns = page.clockwiseQuarterTurns,
+        )
+        .toList();
+    if (selected.isEmpty) return;
+    setState(() {
+      _pages.addAll(selected);
+      _outputs = [];
+    });
+  }
+
   Future<void> _save({required bool selectedOnly}) async {
     final strings = AppLocalizations.of(context)!;
     final input = _input;
@@ -208,6 +224,13 @@ class _PageOrganizerPageState extends State<PageOrganizerPage> {
                       OutlinedButton.icon(
                         onPressed: selectedCount == 0 || _isSaving
                             ? null
+                            : _duplicateSelected,
+                        icon: const Icon(Icons.content_copy_outlined),
+                        label: const Text('Duplicate selected'),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: selectedCount == 0 || _isSaving
+                            ? null
                             : () => _save(selectedOnly: true),
                         icon: const Icon(Icons.file_copy_outlined),
                         label: Text(strings.extractSelected),
@@ -237,7 +260,7 @@ class _PageOrganizerPageState extends State<PageOrganizerPage> {
                   final item = _pages[index];
                   final document = _document!;
                   return Card(
-                    key: ValueKey(item.pageNumber),
+                    key: ValueKey(identityHashCode(item)),
                     clipBehavior: Clip.antiAlias,
                     child: ListTile(
                       leading: SizedBox(

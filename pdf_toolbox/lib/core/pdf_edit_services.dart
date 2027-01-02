@@ -19,10 +19,16 @@ enum PdfCompressionPreset {
   };
 }
 
-typedef _PdfTransform =
-    Future<void> Function(Pdf pdf, PdfFile source, DataSink output);
-typedef _PdfValidator =
-    Future<void> Function(Pdf pdf, PdfFile source, File temporary);
+typedef _PdfTransform = Future<void> Function(
+  Pdf pdf,
+  PdfFile source,
+  DataSink output,
+);
+typedef _PdfValidator = Future<void> Function(
+  Pdf pdf,
+  PdfFile source,
+  File temporary,
+);
 
 Future<void> _writePdfCopy({
   required File input,
@@ -32,7 +38,9 @@ Future<void> _writePdfCopy({
   required _PdfValidator validate,
 }) async {
   if (input.absolute.path == output.absolute.path) {
-    throw ArgumentError('Choose a new output file; the source is never changed.');
+    throw ArgumentError(
+      'Choose a new output file; the source is never changed.',
+    );
   }
 
   final pdf = Pdf();
@@ -59,11 +67,7 @@ Future<void> _writePdfCopy({
   }
 }
 
-Future<void> _validatePageCount(
-  Pdf pdf,
-  PdfFile source,
-  File temporary,
-) async {
+Future<void> _validatePageCount(Pdf pdf, PdfFile source, File temporary) async {
   final originalInfo = await pdf.info(source);
   final outputInfo = await pdf.info(
     PdfFile(temporary, password: source.password),
@@ -114,10 +118,7 @@ class PdfWatermarkService {
       inputPassword: inputPassword,
       transform: (pdf, source, sink) => pdf
           .editOnce(source, sink)
-          .addWatermark(
-            watermark,
-            style: PdfWatermarkStyle(opacity: opacity),
-          ),
+          .addWatermark(watermark, style: PdfWatermarkStyle(opacity: opacity)),
       validate: _validatePageCount,
     );
   }
@@ -138,24 +139,26 @@ class PdfMetadataService {
     inputPassword: inputPassword,
     transform: (pdf, source, sink) async {
       final current = (await pdf.info(source)).metadata;
-      await pdf.editOnce(source, sink).setMetadata(
-        PdfMetadata(
-          title: _meaningful(title),
-          author: _meaningful(author),
-          subject: _meaningful(subject),
-          keywords: _meaningful(keywords),
-          creator: current.creator,
-          producer: current.producer,
-          creationDate: current.creationDate,
-          modificationDate: DateTime.now(),
-        ),
-      );
+      await pdf
+          .editOnce(source, sink)
+          .setMetadata(
+            PdfMetadata(
+              title: _meaningful(title),
+              author: _meaningful(author),
+              subject: _meaningful(subject),
+              keywords: _meaningful(keywords),
+              creator: current.creator,
+              producer: current.producer,
+              creationDate: current.creationDate,
+              modificationDate: DateTime.now(),
+            ),
+          );
     },
     validate: (pdf, source, temporary) async {
       await _validatePageCount(pdf, source, temporary);
-      final metadata = (await pdf
-              .info(PdfFile(temporary, password: source.password)))
-          .metadata;
+      final metadata = (await pdf.info(
+        PdfFile(temporary, password: source.password),
+      )).metadata;
       if (metadata.title != _meaningful(title) ||
           metadata.author != _meaningful(author) ||
           metadata.subject != _meaningful(subject) ||
