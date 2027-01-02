@@ -95,7 +95,7 @@ and Windows/Linux builds need their native desktop toolchains.
 ## Build outputs
 
 Download the current
-[PDF Toolbox v0.2.0 pre-release](https://github.com/parvesh0e31/PDF-Toolbox-previous-or-first-build/releases/tag/v0.2.0).
+[PDF Toolbox v0.3.0 pre-release](https://github.com/parvesh0e31/PDF-Toolbox-previous-or-first-build/releases/tag/v0.3.0).
 Android produces APKs split by processor architecture and a separate AAB. The
 AAB is not installed directly. For most modern Android phones, download
 `pdf-toolbox-android-arm64-v8a`; use `pdf-toolbox-android-armeabi-v7a` only for
