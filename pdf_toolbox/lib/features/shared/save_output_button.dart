@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:printing/printing.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../data/output_file_copy_service.dart';
 import '../../l10n/app_localizations.dart';
@@ -83,19 +85,54 @@ class _SaveOutputButtonState extends State<SaveOutputButton> {
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
+  Future<void> _share() async {
+    await SharePlus.instance.share(
+      ShareParams(
+        text: widget.file.uri.pathSegments.last,
+        files: [XFile(widget.file.path, mimeType: _mimeTypeFor(widget.file))],
+      ),
+    );
+  }
+
+  Future<void> _print() async {
+    if (!widget.file.path.toLowerCase().endsWith('.pdf')) {
+      _showMessage('Printing is available for PDF files.');
+      return;
+    }
+    await Printing.layoutPdf(
+      onLayout: (_) async => widget.file.readAsBytes(),
+      name: widget.file.uri.pathSegments.last,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
-    return TextButton.icon(
-      onPressed: _isSaving ? null : _saveCopy,
-      icon: _isSaving
-          ? const SizedBox(
-              width: 16,
-              height: 16,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : const Icon(Icons.save_alt_outlined),
-      label: Text(_isSaving ? strings.savingCopy : strings.saveCopy),
+    return Wrap(
+      children: [
+        TextButton.icon(
+          onPressed: _isSaving ? null : _saveCopy,
+          icon: _isSaving
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.save_alt_outlined),
+          label: Text(_isSaving ? strings.savingCopy : strings.saveCopy),
+        ),
+        IconButton(
+          tooltip: 'Share',
+          onPressed: _share,
+          icon: const Icon(Icons.share_outlined),
+        ),
+        if (widget.file.path.toLowerCase().endsWith('.pdf'))
+          IconButton(
+            tooltip: 'Print',
+            onPressed: _print,
+            icon: const Icon(Icons.print_outlined),
+          ),
+      ],
     );
   }
 }

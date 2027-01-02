@@ -5,22 +5,29 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/recent_files_store.dart';
 import '../../l10n/app_localizations.dart';
+import '../edit/ai_assistant_page.dart';
+import '../convert/batch_page.dart';
+import '../convert/conversion_wrappers.dart';
 import '../convert/images_to_pdf_page.dart';
 import '../convert/pdf_to_images_page.dart';
+import '../edit/forms_page.dart';
+import '../edit/ocr_page.dart';
 import '../edit/pdf_edit_tool_page.dart';
 import '../extract/pdf_extract_page.dart';
 import '../merge/merge_page.dart';
 import '../pages/page_organizer_page.dart';
 import '../secure/add_password_page.dart';
+import '../secure/document_inspection_page.dart';
 import '../secure/redaction_page.dart';
 import '../secure/remove_password_page.dart';
 import '../split/split_page.dart';
 import '../viewer/pdf_viewer_page.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, this.recentFilesStore});
+  const HomePage({super.key, this.recentFilesStore, this.onCycleTheme});
 
   final RecentFilesStore? recentFilesStore;
+  final Future<void> Function()? onCycleTheme;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -138,6 +145,13 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(_destination == 1 ? strings.recent : strings.appTitle),
+        actions: [
+          IconButton(
+            tooltip: 'Cycle theme',
+            onPressed: widget.onCycleTheme,
+            icon: const Icon(Icons.brightness_6_outlined),
+          ),
+        ],
       ),
       body: SafeArea(
         child: Row(
@@ -297,6 +311,24 @@ class _HomePageState extends State<HomePage> {
         Icons.picture_as_pdf_outlined,
         () => const ImagesToPdfPage(),
       ),
+      const _ToolItem(
+        'PDF to Office',
+        'Convert PDF to Word, Excel, or PowerPoint.',
+        Icons.description_outlined,
+        ConversionPdfToOffice.new,
+      ),
+      const _ToolItem(
+        'Office to PDF',
+        'Convert Word, Excel, or PowerPoint to PDF.',
+        Icons.note_add_outlined,
+        ConversionOfficeToPdf.new,
+      ),
+      const _ToolItem(
+        'Batch processing',
+        'Compress, protect, watermark, or extract multiple PDFs.',
+        Icons.dynamic_feed_outlined,
+        BatchPage.new,
+      ),
     ]),
     _ToolGroup(strings.edit, [
       _ToolItem(
@@ -323,6 +355,24 @@ class _HomePageState extends State<HomePage> {
         Icons.description_outlined,
         () => const PdfEditToolPage(tool: PdfEditTool.metadata),
       ),
+      const _ToolItem(
+        'PDF forms',
+        'Create, fill, export, and flatten interactive PDF forms.',
+        Icons.assignment_outlined,
+        FormsPage.new,
+      ),
+      const _ToolItem(
+        'OCR & searchable PDF',
+        'Recognize on-device text and create a searchable PDF.',
+        Icons.document_scanner_outlined,
+        OcrPage.new,
+      ),
+      const _ToolItem(
+        'AI assistant',
+        'Ask a consent-based local or cloud AI about document text.',
+        Icons.psychology_outlined,
+        AiAssistantPage.new,
+      ),
     ]),
     _ToolGroup(strings.secure, [
       _ToolItem(
@@ -342,6 +392,12 @@ class _HomePageState extends State<HomePage> {
         'Remove underlying page content within selected regions.',
         Icons.privacy_tip_outlined,
         RedactionPage.new,
+      ),
+      const _ToolItem(
+        'Document inspection',
+        'Check signatures, encryption, PDF/A, PDF/UA, tags, and properties.',
+        Icons.fact_check_outlined,
+        DocumentInspectionPage.new,
       ),
     ]),
   ];

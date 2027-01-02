@@ -118,6 +118,18 @@ abstract class AppLocalizations {
   /// **'Search tools'**
   String get searchTools;
 
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @homeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Private, practical PDF tools for your everyday documents.'**
+  String get homeDescription;
+
   /// No description provided for @openPdf.
   ///
   /// In en, this message translates to:
@@ -808,39 +820,196 @@ abstract class AppLocalizations {
   /// **'The file is already at that location.'**
   String get outputAlreadyAtLocation;
 
-  String get clearSearch;
-  String get homeDescription;
+  /// No description provided for @mergeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Combine several documents into one PDF.'**
   String get mergeDescription;
+
+  /// No description provided for @splitDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Save page ranges or individual pages as new PDFs.'**
   String get splitDescription;
+
+  /// No description provided for @managePagesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder, rotate, remove, or extract pages.'**
   String get managePagesDescription;
+
+  /// No description provided for @pdfToImagesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF pages as image files.'**
   String get pdfToImagesDescription;
+
+  /// No description provided for @imagesToPdfDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a PDF from selected images.'**
   String get imagesToPdfDescription;
+
+  /// No description provided for @extractDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Save selectable text or embedded images.'**
   String get extractDescription;
+
+  /// No description provided for @addPasswordDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect a copy with AES-256 encryption.'**
   String get addPasswordDescription;
+
+  /// No description provided for @removePasswordDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an unprotected copy with the correct password.'**
   String get removePasswordDescription;
+
+  /// No description provided for @compressPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress PDF'**
   String get compressPdf;
+
+  /// No description provided for @compressDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce file size with a lossless option and image presets.'**
   String get compressDescription;
+
+  /// No description provided for @addWatermark.
+  ///
+  /// In en, this message translates to:
+  /// **'Add text watermark'**
   String get addWatermark;
+
+  /// No description provided for @watermarkDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp readable text across every page.'**
   String get watermarkDescription;
+
+  /// No description provided for @editMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit PDF details'**
   String get editMetadata;
+
+  /// No description provided for @metadataDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the title, author, subject, and keywords.'**
   String get metadataDescription;
+
+  /// No description provided for @compressionPreset.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression profile'**
   String get compressionPreset;
+
+  /// No description provided for @compressionLossless.
+  ///
+  /// In en, this message translates to:
+  /// **'Lossless (preserve image quality)'**
   String get compressionLossless;
+
+  /// No description provided for @compressionEbook.
+  ///
+  /// In en, this message translates to:
+  /// **'eBook (smaller images)'**
   String get compressionEbook;
+
+  /// No description provided for @compressionScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen (smallest images)'**
   String get compressionScreen;
+
+  /// No description provided for @compressionPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print (higher image quality)'**
   String get compressionPrint;
+
+  /// No description provided for @compressionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Lossless is selected by default. Other profiles may reduce image quality to shrink the PDF. The original file is never changed.'**
   String get compressionHelp;
+
+  /// No description provided for @watermarkText.
+  ///
+  /// In en, this message translates to:
+  /// **'Watermark text'**
   String get watermarkText;
+
+  /// No description provided for @watermarkOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Opacity: {opacity}'**
   String watermarkOpacity(String opacity);
+
+  /// No description provided for @watermarkHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The text is added to every page in the saved copy. It does not remove or redact the original page content.'**
   String get watermarkHelp;
+
+  /// No description provided for @watermarkTextRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter text to add as a watermark.'**
   String get watermarkTextRequired;
+
+  /// No description provided for @metadataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
   String get metadataTitle;
+
+  /// No description provided for @metadataAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Author'**
   String get metadataAuthor;
+
+  /// No description provided for @metadataSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
   String get metadataSubject;
+
+  /// No description provided for @metadataKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords'**
   String get metadataKeywords;
+
+  /// No description provided for @metadataHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty fields are removed from the saved copy. Other existing document details are preserved.'**
   String get metadataHelp;
+
+  /// No description provided for @processingPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing PDF...'**
   String get processingPdf;
+
+  /// No description provided for @pdfEditError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not process this PDF:'**
   String get pdfEditError;
+
+  /// No description provided for @pdfOutputInAppFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'A new copy is saved in the app\'s documents folder.'**
   String get pdfOutputInAppFolder;
 }
 

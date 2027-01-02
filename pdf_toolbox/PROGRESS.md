@@ -80,12 +80,18 @@ Last updated: 2027-01-01
 - Added a native permanent-redaction workflow for page-coordinate regions and
   page duplication in the organizer. Existing-text object replacement remains
   explicitly unimplemented rather than simulated.
+- Added Office conversion, text/Markdown/HTML extraction, PDF/A and PDF/UA
+  validation, signature verification, form fill/create/flatten, OCR/searchable
+  PDF, reusable batch processing, consent-based AI chat, theme cycling,
+  sharing, printing, and blank-page insertion.
+- Added focused tests for advanced page insertion, fillable forms, and batch
+  result isolation.
 
 ## Tested
 
 - `dart format lib test`: passed.
 - CI `flutter analyze`: passed with no issues.
-- CI `flutter test`: all 50 tests passed. Generated-file tests cover merge,
+- Local and CI `flutter test`: all 54 tests passed. Generated-file tests cover merge,
   split, page organization, range parsing, image conversion, text/image
   extraction, and recent-file storage. Password-removal tests cover AES-256
   user and owner passwords, wrong-password rejection, cleanup, and source

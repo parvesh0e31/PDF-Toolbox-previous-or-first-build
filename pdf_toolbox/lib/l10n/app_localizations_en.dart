@@ -22,6 +22,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchTools => 'Search tools';
 
   @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get homeDescription =>
+      'Private, practical PDF tools for your everyday documents.';
+
+  @override
   String get openPdf => 'Open PDF';
 
   @override
@@ -391,13 +398,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get outputAlreadyAtLocation => 'The file is already at that location.';
 
   @override
-  String get clearSearch => 'Clear search';
-
-  @override
-  String get homeDescription =>
-      'Private, practical PDF tools for your everyday documents.';
-
-  @override
   String get mergeDescription => 'Combine several documents into one PDF.';
 
   @override
@@ -468,7 +468,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get watermarkText => 'Watermark text';
 
   @override
-  String watermarkOpacity(String opacity) => 'Opacity: $opacity';
+  String watermarkOpacity(String opacity) {
+    return 'Opacity: $opacity';
+  }
 
   @override
   String get watermarkHelp =>

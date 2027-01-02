@@ -6,6 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 import '../../core/pdf_page_organizer_service.dart';
+import '../../core/pdf_advanced_page_service.dart';
 import '../../l10n/app_localizations.dart';
 import 'pdf_page_thumbnail.dart';
 import '../shared/save_output_button.dart';
@@ -20,6 +21,7 @@ class PageOrganizerPage extends StatefulWidget {
 
 class _PageOrganizerPageState extends State<PageOrganizerPage> {
   final _service = PdfPageOrganizerService();
+  final _advancedService = PdfAdvancedPageService();
   final _pages = <_EditablePage>[];
   PdfDocument? _document;
   File? _input;
@@ -175,6 +177,90 @@ class _PageOrganizerPageState extends State<PageOrganizerPage> {
     }
   }
 
+  Future<void> _insertBlankPages() async {
+    final input = _input;
+    if (input == null) {
+      _showError(AppLocalizations.of(context)!.selectPdfFirst);
+      return;
+    }
+    final countController = TextEditingController(text: '1');
+    final positionController = TextEditingController(text: '1');
+    try {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Insert blank pages'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: countController,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Number of blank pages',
+                ),
+              ),
+              TextField(
+                controller: positionController,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Insert before page',
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Insert'),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true) return;
+      final count = int.tryParse(countController.text);
+      final position = int.tryParse(positionController.text);
+      if (count == null ||
+          count < 1 ||
+          position == null ||
+          position < 1 ||
+          position > _pages.length + 1) {
+        _showError('Enter a valid page count and insertion position.');
+        return;
+      }
+      setState(() {
+        _isSaving = true;
+        _outputs = [];
+      });
+      final directory = await getApplicationDocumentsDirectory();
+      final output = File(
+        '${directory.path}${Platform.pathSeparator}'
+        '${input.uri.pathSegments.last.replaceFirst(RegExp(r'\.pdf$', caseSensitive: false), '')}'
+        '_blank_${DateTime.now().microsecondsSinceEpoch}.pdf',
+      );
+      await _advancedService.insertBlankPages(
+        input: input,
+        output: output,
+        insertAtIndex: position - 1,
+        count: count,
+      );
+      if (!mounted) return;
+      setState(() => _outputs = [output]);
+    } catch (error) {
+      if (mounted) {
+        _showError('Could not insert blank pages: $error');
+      }
+    } finally {
+      countController.dispose();
+      positionController.dispose();
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
   void _showError(String message) {
     if (!mounted) return;
     setState(() => _errorMessage = message);
@@ -220,6 +306,11 @@ class _PageOrganizerPageState extends State<PageOrganizerPage> {
                             : _deleteSelected,
                         icon: const Icon(Icons.delete_outline),
                         label: Text(strings.deleteSelected),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: _isSaving ? null : _insertBlankPages,
+                        icon: const Icon(Icons.add_box_outlined),
+                        label: const Text('Insert blank pages'),
                       ),
                       OutlinedButton.icon(
                         onPressed: selectedCount == 0 || _isSaving

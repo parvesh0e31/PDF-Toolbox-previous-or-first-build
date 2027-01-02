@@ -95,7 +95,7 @@ jobs:
           cat > release-notes.md <<EOF
           ## PDF Toolbox ${RELEASE_TAG} (pre-release)
 
-          Built from commit \`${BUILD_SHA}\` after the analysis, 50-test, and Android, Windows, macOS, Linux x64, and Linux ARM64 CI checks passed.
+          Built from commit \`${BUILD_SHA}\` after the analysis, 54-test, and Android, Windows, macOS, Linux x64, and Linux ARM64 CI checks passed.
 
           ### Downloads
 

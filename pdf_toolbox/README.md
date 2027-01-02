@@ -32,6 +32,17 @@ accounts, uploads, ads, or tracking.
   redaction operation. Redaction removes underlying content instead of drawing
   a decorative rectangle.
 - Duplicate and reorder pages in the page organizer.
+- Insert blank pages, fill or create interactive AcroForm fields, and flatten
+  completed forms.
+- Convert PDF to DOCX/XLSX/PPTX and Office documents to PDF with native
+  engine support; export text as layout text, Markdown, or HTML.
+- Inspect signatures and verify cryptographic status, validate PDF/A and
+  PDF/UA, and create PDF/A-2b copies.
+- Run on-device OCR, extract recognized text, and create a raster-backed
+  searchable PDF with invisible OCR text.
+- Run reusable batch compression, watermark, protection, and text extraction.
+- Use consent-based OpenAI-compatible AI chat for extracted PDF text.
+- Share generated files and print PDF outputs where the platform supports it.
 - Export every PDF page as PNG or JPEG at 72, 150, or 300 DPI.
 - Convert an ordered list of images into a multi-page PDF, with A4, Letter, or
   image-sized pages and adjustable margins. Photo orientation is corrected and
@@ -59,6 +70,10 @@ Permanent region redaction is now implemented for inspected PDF coordinate
 regions. It does not yet provide visual drag-to-select redaction rectangles.
 Existing-text object replacement is also not claimed: native PDF text editing
 requires a font/layout-preserving engine that is not yet verified.
+OCR platform support depends on the native engine: Android, Windows, macOS,
+and Linux use on-device providers, while Linux requires Tesseract runtime
+libraries. Searchable PDFs preserve the page image and add OCR text; they do
+not reconstruct native text layout.
 Generated files are initially stored in the app documents folder; use
 **Save a copy** on a completed result to choose a destination on your device.
 See [LIBRARIES.md](LIBRARIES.md) for what can and cannot be added safely, and
@@ -95,7 +110,7 @@ and Windows/Linux builds need their native desktop toolchains.
 ## Build outputs
 
 Download the current
-[PDF Toolbox v0.3.0 pre-release](https://github.com/parvesh0e31/PDF-Toolbox-previous-or-first-build/releases/tag/v0.3.0).
+[PDF Toolbox v0.4.0 pre-release](https://github.com/parvesh0e31/PDF-Toolbox-previous-or-first-build/releases/tag/v0.4.0).
 Android produces APKs split by processor architecture and a separate AAB. The
 AAB is not installed directly. For most modern Android phones, download
 `pdf-toolbox-android-arm64-v8a`; use `pdf-toolbox-android-armeabi-v7a` only for
